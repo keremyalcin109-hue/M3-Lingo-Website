@@ -1,0 +1,6 @@
+{
+  "name": "M3-Lingo",
+  "description": "Material 3 Expressive dil, matematik ve satranç öğrenme uygulaması — özelleştirilebilir M3-Lingo maskotu, hafıza rehberi, yapay zeka destekli dersler ve seri paylaşımı.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,148 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'programMode',
+          'primaryTrackId',
+          'secondaryTrackId',
+          'dailyGoalLessons',
+          'xp',
+          'streak',
+          'hearts',
+          'mascotShape',
+          'mascotThemeId',
+          'mascotMood',
+          'completedIds',
+          'classCode',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'programMode',
+          'primaryTrackId',
+          'secondaryTrackId',
+          'dailyGoalLessons',
+          'xp',
+          'streak',
+          'hearts',
+          'mascotShape',
+          'mascotThemeId',
+          'mascotMood',
+          'completedIds',
+          'classCode',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 80
+        && data.programMode in ['standard', 'cyd']
+        && data.primaryTrackId is string
+        && data.primaryTrackId.size() >= 1
+        && data.primaryTrackId.size() <= 40
+        && data.primaryTrackId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.secondaryTrackId is string
+        && data.secondaryTrackId.size() <= 40
+        && (
+          (data.programMode == 'standard' && data.secondaryTrackId == '') ||
+          (data.programMode == 'cyd'
+            && data.secondaryTrackId.size() >= 1
+            && data.secondaryTrackId.matches('^[a-zA-Z0-9_\\-]+$')
+            && data.secondaryTrackId != data.primaryTrackId)
+        )
+        && data.dailyGoalLessons is number
+        && data.dailyGoalLessons >= 1
+        && data.dailyGoalLessons <= 10
+        && data.xp is number
+        && data.xp >= 0
+        && data.xp <= 1000000
+        && data.streak is number
+        && data.streak >= 0
+        && data.streak <= 10000
+        && data.hearts is number
+        && data.hearts >= 1
+        && data.hearts <= 3
+        && data.mascotShape is string
+        && data.mascotShape.size() >= 1
+        && data.mascotShape.size() <= 24
+        && data.mascotThemeId is string
+        && data.mascotThemeId.size() >= 1
+        && data.mascotThemeId.size() <= 24
+        && data.mascotMood is string
+        && data.mascotMood.size() >= 1
+        && data.mascotMood.size() <= 24
+        && data.completedIds is list
+        && data.completedIds.size() <= 500
+        && (data.completedIds.size() == 0 || (data.completedIds[0] is string && data.completedIds[0].size() <= 64))
+        && data.classCode is string
+        && data.classCode.size() <= 24
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'programMode',
+          'primaryTrackId',
+          'secondaryTrackId',
+          'dailyGoalLessons',
+          'xp',
+          'streak',
+          'hearts',
+          'mascotShape',
+          'mascotThemeId',
+          'mascotMood',
+          'completedIds',
+          'classCode',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+  }
+}

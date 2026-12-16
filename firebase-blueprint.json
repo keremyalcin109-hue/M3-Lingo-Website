@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Synced M3-Lingo learner profile, program mode (Standart or CYD dual-language), mascot customization, XP, streak, and completed lesson IDs.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "programMode": {
+          "type": "string",
+          "enum": ["standard", "cyd"]
+        },
+        "primaryTrackId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "secondaryTrackId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "dailyGoalLessons": {
+          "type": "number"
+        },
+        "xp": {
+          "type": "number"
+        },
+        "streak": {
+          "type": "number"
+        },
+        "hearts": {
+          "type": "number"
+        },
+        "mascotShape": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "mascotThemeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "mascotMood": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "completedIds": {
+          "type": "array"
+        },
+        "classCode": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "programMode",
+        "primaryTrackId",
+        "secondaryTrackId",
+        "dailyGoalLessons",
+        "xp",
+        "streak",
+        "hearts",
+        "mascotShape",
+        "mascotThemeId",
+        "mascotMood",
+        "completedIds",
+        "classCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-only learner profile storing M3-Lingo progress, Standart/CYD dual-language settings, and mascot state."
+    }
+  }
+}
