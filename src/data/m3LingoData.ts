@@ -380,34 +380,34 @@ export const CHESS_UNIT_LIST: string[] = [
 export const REPO_ARCHITECTURE_CARDS = [
   {
     index: '01',
-    title: 'Genişletilmiş Müfredat & 500+ Ders Kapasitesi',
-    subtitle: 'LanguageCurriculumExpansion · MathAndChessExpansion',
+    title: 'Hikaye Tabanlı Hafıza Kancaları',
+    subtitle: 'Kelimeyi ezberleme, sahneyle hatırla',
     description:
-      'Her dünya dili 12 üniteye, Matematik parkuru 20 üniteye ve Satranç parkuru 12 üniteye genişletildi. Firestore ve yerel depo tamamlanan ders sınırı 200’den 500’e çıkarıldı.',
-    codeRef: 'M3LingoRepository.kt · LanguageExpansionData.kt · MathAndChessExpansion.kt',
+      'Her ünite soyut listeler yerine akılda kalıcı bir senaryoyla açılır. Görsel ipuçları ve kısa altın kurallar sayesinde yeni kelimeler ilk derste yerleşir.',
+    codeRef: '12 Dünya Dili · 20 Matematik · 12 Satranç Ünitesi',
   },
   {
     index: '02',
-    title: 'Akıllı Yapay Zeka Öğretmeni',
-    subtitle: 'AiTutorRepository · İstenen Her Dilde Ders Üretimi',
+    title: 'İki Dili Birlikte Öğrenen ÇYD Modeli',
+    subtitle: 'Standart veya Çift Yabancı Dil',
     description:
-      'Yerleşik 12 dile ek olarak kullanıcılar istediği herhangi bir dili yazarak yapay zeka üzerinden anlık hikaye, hafıza kartları, kelime dizme ve çoktan seçmeli dersler oluşturabilir.',
-    codeRef: 'AiTutorRepository.kt · WorldLanguagesCurriculum.kt',
+      'İster tek bir odağa sadık kalın, ister aynı anda iki yabancı dil seçin. Çift Dil Karma dersleri benzer kökleri ve farkları yan yana kıyaslar.',
+    codeRef: 'Karşılaştırmalı Pratik · Ünite Bazlı İlerleme',
   },
   {
     index: '03',
-    title: 'Dinamik Kurs Seçici & Sınıf Modu',
-    subtitle: 'CoursePickerSheet · ClassroomSection',
+    title: 'Akıllı Tahta & Takım Yarışmaları',
+    subtitle: 'Sınıfa yansıt, takımları kur, oyna',
     description:
-      'CoursePickerSheet artık tüm dillerde arama ve dinamik ders sayısı gösterir. Eğitmenler sınıf oluşturup duyuru paylaşabilir, öğrenciler katılım koduyla XP tablosuna katılır.',
-    codeRef: 'CoursePickerSheet.kt · ClassroomSection.kt',
+      'Ders anlatımından sonra tek tıkla Akıllı Tahta moduna geçin. A ve B takımları; adam asmaca, hafıza kartları, kelime zinciri ve hızlı düelloda yarışır.',
+    codeRef: '25 Etkileşimli Oyun · Tahta Çizim Kalemi',
   },
   {
     index: '04',
-    title: 'Material 3 Expressive & Çevrimdışı Misafir Modu',
-    subtitle: 'Color.kt · GuestSessionStore · StreakShareScreen',
+    title: 'Kayıtsız Başla veya Bulutta Sakla',
+    subtitle: 'Misafir Modu & Google Senkronizasyonu',
     description:
-      'Fredoka, Plus Jakarta Sans ve JetBrains Mono tipografisiyle Compose Canvas maskotu, açık/koyu tema, Firebase eşitlemesi ve hesap açmadan tam yerel Misafir Oturumu desteklenir.',
-    codeRef: 'M3LingoMascot.kt · GuestSessionStore.kt · firestore.rules',
+      'Hesap açmadan hemen ders çözmeye başlayabilir ya da Google hesabınızla bağlanarak kazandığınız XP, seri ve maskotunuzu tüm cihazlarda koruyabilirsiniz.',
+    codeRef: 'Anında Başlangıç · Açık Kaynak Kodlu Proje',
   },
 ];

@@ -295,8 +295,8 @@ export function WebAppLessonPlayer({
           type="button"
           onClick={onExit}
           aria-label="Dersten çık"
-          className={`w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer shrink-0 ${
-            darkApp ? 'border-[#2D3832] hover:bg-[#1E2923]' : 'border-[#BECAC2] hover:bg-[#EFF6F1]'
+          className={`w-10 h-10 rounded-full border flex items-center justify-center m3-spring active:scale-95 cursor-pointer shrink-0 ${
+            darkApp ? 'border-[#2D3832] hover:bg-[#1E2923]' : 'border-[#C4D3C9] hover:bg-[#EAF4EE]'
           }`}
         >
           <X className="w-5 h-5" />
@@ -307,17 +307,17 @@ export function WebAppLessonPlayer({
             <span className="truncate">
               {lesson.trackTitle} · {lesson.unitTitle}
             </span>
-            <span className="font-mono tabular-nums text-[#00875A] shrink-0">
+            <span className="font-mono tabular-nums text-[#006C47] shrink-0">
               %{progressPct}
             </span>
           </div>
           <div
             className={`w-full h-3 rounded-full overflow-hidden ${
-              darkApp ? 'bg-[#0D1411]' : 'bg-[#E3EFE7]'
+              darkApp ? 'bg-[#0D1411]' : 'bg-[#DFEDE4]'
             }`}
           >
             <div
-              className="h-full bg-[#00875A] rounded-full transition-all duration-300"
+              className="h-full bg-[#006C47] rounded-full transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -335,12 +335,12 @@ export function WebAppLessonPlayer({
             type="button"
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Sesi kapat' : 'Sesi aç'}
-            className={`w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer ${
-              darkApp ? 'border-[#2D3832]' : 'border-[#BECAC2]'
+            className={`w-10 h-10 rounded-full border flex items-center justify-center m3-spring active:scale-95 cursor-pointer ${
+              darkApp ? 'border-[#2D3832]' : 'border-[#C4D3C9]'
             }`}
           >
             {soundEnabled ? (
-              <Volume2 className="w-4 h-4 text-[#00875A]" />
+              <Volume2 className="w-4 h-4 text-[#006C47]" />
             ) : (
               <VolumeX className="w-4 h-4 opacity-60" />
             )}
@@ -350,8 +350,8 @@ export function WebAppLessonPlayer({
             type="button"
             onClick={() => hearts < 3 && onRestoreHearts()}
             title={hearts < 3 ? 'Canları yenilemek için dokun' : 'Tam Can'}
-            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-sm font-bold tabular-nums cursor-pointer ${
-              darkApp ? 'border-[#2D3832] bg-[#0D1411]' : 'border-[#BECAC2] bg-[#FFF5F7]'
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-sm font-bold tabular-nums m3-spring active:scale-95 cursor-pointer ${
+              darkApp ? 'border-[#2D3832] bg-[#0D1411]' : 'border-[#C4D3C9] bg-[#FFF5F7]'
             } text-[#E9355B]`}
           >
             <Heart className="w-4 h-4 fill-[#E9355B]" />
@@ -934,7 +934,7 @@ export function WebAppLessonPlayer({
                   size={150}
                 />
                 <div className="text-xs font-semibold text-[#49E8A8] mt-3">
-                  StreakShareScreen · Ders Tamamlandı
+                  Ders Tamamlandı
                 </div>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold mt-1">
                   Tebrikler! +{lesson.xpReward + bonusXp} XP Kazandın

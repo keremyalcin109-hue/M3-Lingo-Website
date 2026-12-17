@@ -207,33 +207,33 @@ export function CurriculumCatalog({ onJumpToPlayground }: CurriculumCatalogProps
   });
 
   return (
-    <section id="parkurlar" className="py-16 sm:py-24 bg-[#EFF6F1] border-b border-[#BECAC2]">
+    <section id="parkurlar" className="py-16 sm:py-24 bg-[#EAF4EE] border-b border-[#D2DFD6]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#00875A] mb-2">
-              CoursePickerSheet · Genişletilmiş Müfredat (500+ Ders Kapasitesi)
+            <p className="text-sm font-semibold text-[#006C47] mb-2">
+              Tüm Müfredat
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141E19] text-balance">
               12 ünitelik diller, 20 ünitelik Matematik ve 12 ünitelik Satranç
             </h2>
-            <p className="mt-3 text-base text-[#404B44] leading-relaxed">
-              Yeni güncelleme ile tüm parkurlar genişletildi. İstediğiniz kursu arayın ve sağ panelden tüm ünite listesini inceleyin.
+            <p className="mt-3 text-base text-[#3E4942] leading-relaxed">
+              İstediğiniz dersi arayın, sağ panelden ünite planını inceleyin ve tek dokunuşla ilgili kursa geçin.
             </p>
           </div>
 
           <div
             role="tablist"
             aria-label="Parkur filtresi"
-            className="inline-flex items-center gap-1 p-1 bg-white rounded-xl border border-[#BECAC2] self-start lg:self-auto"
+            className="inline-flex items-center gap-1.5 p-1.5 bg-white rounded-full border border-[#C4D3C9] self-start lg:self-auto"
           >
             <button
               type="button"
               role="tab"
               aria-selected={filter === 'all'}
               onClick={() => setFilter('all')}
-              className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg cursor-pointer whitespace-nowrap shrink-0 ${
-                filter === 'all' ? 'bg-[#141E19] text-white' : 'text-[#404B44] hover:text-[#141E19]'
+              className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-full m3-spring active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
+                filter === 'all' ? 'bg-[#141E19] text-white' : 'text-[#3E4942] hover:text-[#141E19]'
               }`}
             >
               Tümü (15)
@@ -243,8 +243,8 @@ export function CurriculumCatalog({ onJumpToPlayground }: CurriculumCatalogProps
               role="tab"
               aria-selected={filter === 'language'}
               onClick={() => setFilter('language')}
-              className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg cursor-pointer whitespace-nowrap shrink-0 ${
-                filter === 'language' ? 'bg-[#00875A] text-white' : 'text-[#404B44] hover:text-[#141E19]'
+              className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-full m3-spring active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
+                filter === 'language' ? 'bg-[#006C47] text-white' : 'text-[#3E4942] hover:text-[#141E19]'
               }`}
             >
               Dünya Dilleri (13)
@@ -254,32 +254,31 @@ export function CurriculumCatalog({ onJumpToPlayground }: CurriculumCatalogProps
               role="tab"
               aria-selected={filter === 'stem'}
               onClick={() => setFilter('stem')}
-              className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg cursor-pointer whitespace-nowrap shrink-0 ${
-                filter === 'stem' ? 'bg-[#3F4DE8] text-white' : 'text-[#404B44] hover:text-[#141E19]'
+              className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-full m3-spring active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
+                filter === 'stem' ? 'bg-[#3F4DE8] text-white' : 'text-[#3E4942] hover:text-[#141E19]'
               }`}
             >
-              Matematik & Satranç
+              Matematik &amp; Satranç
             </button>
           </div>
         </div>
 
-        {/* Search bar matching CoursePickerSheet */}
         <div className="mb-6 max-w-md relative">
-          <Search className="w-4 h-4 text-[#404B44] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#3E4942] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Kurs veya konu ara (ör. Matematik, Japonca, Satranç)..."
             aria-label="Kurs ara"
-            className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-[#BECAC2] rounded-xl text-[#141E19] placeholder:text-[#6F7C74] focus:outline-none focus:border-[#00875A]"
+            className="w-full pl-11 pr-5 py-3 text-sm bg-white border border-[#C4D3C9] rounded-full text-[#141E19] placeholder:text-[#6F7C74] focus:outline-none focus:border-[#006C47]"
           />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {filtered.length === 0 ? (
-              <div className="sm:col-span-2 bg-white border border-[#BECAC2] rounded-xl p-6 text-sm text-[#404B44]">
+              <div className="sm:col-span-2 bg-white border border-[#C4D3C9] rounded-[28px] p-6 text-sm text-[#3E4942]">
                 Aramanızla eşleşen bir kurs bulunamadı.
               </div>
             ) : (
@@ -290,17 +289,17 @@ export function CurriculumCatalog({ onJumpToPlayground }: CurriculumCatalogProps
                     key={track.id}
                     type="button"
                     onClick={() => setSelectedTrack(track)}
-                    className={`text-left p-4 rounded-xl border transition-colors duration-150 cursor-pointer flex flex-col justify-between gap-2.5 ${
+                    className={`text-left p-5 rounded-[28px] border m3-spring active:scale-[0.98] cursor-pointer flex flex-col justify-between gap-2.5 ${
                       active
-                        ? 'bg-[#141E19] text-white border-[#141E19]'
-                        : 'bg-white text-[#141E19] border-[#BECAC2] hover:border-[#00875A]'
+                        ? 'bg-[#006C47] text-white border-[#006C47]'
+                        : 'bg-white text-[#141E19] border-[#C4D3C9] hover:border-[#006C47]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <div
                           className={`text-xs font-medium ${
-                            active ? 'text-[#49E8A8]' : 'text-[#404B44]'
+                            active ? 'text-[#9CF5CA]' : 'text-[#3E4942]'
                           }`}
                         >
                           {track.nativeTitle}
@@ -311,7 +310,7 @@ export function CurriculumCatalog({ onJumpToPlayground }: CurriculumCatalogProps
                       </div>
                       <span
                         className={`font-mono text-[11px] font-semibold tabular-nums shrink-0 ${
-                          active ? 'text-[#FFCF56]' : 'text-[#00875A]'
+                          active ? 'text-[#FFCF56]' : 'text-[#006C47]'
                         }`}
                       >
                         {track.unitCount} Ünite · {track.lessonEstimate}
@@ -319,7 +318,7 @@ export function CurriculumCatalog({ onJumpToPlayground }: CurriculumCatalogProps
                     </div>
                     <div
                       className={`text-xs leading-snug ${
-                        active ? 'text-[#BCCAC0]' : 'text-[#404B44]'
+                        active ? 'text-[#E3FFF2]' : 'text-[#3E4942]'
                       }`}
                     >
                       {track.summary}
@@ -330,9 +329,9 @@ export function CurriculumCatalog({ onJumpToPlayground }: CurriculumCatalogProps
             )}
           </div>
 
-          <aside className="lg:col-span-5 bg-white border border-[#BECAC2] rounded-2xl p-6 sm:p-7 space-y-5">
+          <aside className="lg:col-span-5 bg-white border border-[#C4D3C9] rounded-[32px] p-6 sm:p-8 space-y-5">
             <div>
-              <div className="flex items-center justify-between gap-2 text-xs font-mono text-[#00875A] mb-1">
+              <div className="flex items-center justify-between gap-2 text-xs font-mono text-[#006C47] mb-1">
                 <span>{selectedTrack.nativeTitle}</span>
                 <span className="tabular-nums">
                   {selectedTrack.unitCount} Ünite · {selectedTrack.lessonEstimate}
@@ -341,16 +340,16 @@ export function CurriculumCatalog({ onJumpToPlayground }: CurriculumCatalogProps
               <h3 className="font-display text-2xl font-bold text-[#141E19]">
                 {selectedTrack.title} Müfredatı
               </h3>
-              <p className="text-sm text-[#404B44] mt-1.5 leading-relaxed">
+              <p className="text-sm text-[#3E4942] mt-1.5 leading-relaxed">
                 {selectedTrack.summary}
               </p>
             </div>
 
-            <div className="bg-[#F6FBF8] border border-[#BECAC2] rounded-xl p-4">
-              <div className="text-xs font-semibold text-[#141E19] mb-1">
+            <div className="bg-[#EAF4EE] rounded-[24px] p-4">
+              <div className="text-xs font-semibold text-[#002114] mb-1">
                 Örnek Hafıza Kancası
               </div>
-              <p className="text-sm text-[#404B44] leading-relaxed">
+              <p className="text-sm text-[#141E19] leading-relaxed">
                 “{selectedTrack.sampleHook}”
               </p>
             </div>
@@ -359,9 +358,9 @@ export function CurriculumCatalog({ onJumpToPlayground }: CurriculumCatalogProps
               <div className="text-xs font-semibold text-[#141E19] mb-2">
                 Ünite Haritası ({selectedTrack.units.length})
               </div>
-              <ul className="max-h-56 overflow-y-auto pr-1 divide-y divide-[#E8F0EB] border border-[#E8F0EB] rounded-xl bg-[#F6FBF8]">
+              <ul className="max-h-56 overflow-y-auto pr-1 divide-y divide-[#E8F0EB] rounded-[24px] bg-[#F3F9F5]">
                 {selectedTrack.units.map((u) => (
-                  <li key={u} className="px-3.5 py-2 text-xs font-medium text-[#141E19]">
+                  <li key={u} className="px-4 py-2.5 text-xs font-medium text-[#141E19]">
                     {u}
                   </li>
                 ))}
@@ -371,7 +370,7 @@ export function CurriculumCatalog({ onJumpToPlayground }: CurriculumCatalogProps
             <button
               type="button"
               onClick={() => onJumpToPlayground(selectedTrack.id)}
-              className="w-full inline-flex items-center justify-center gap-1.5 py-3 px-4 text-sm font-semibold text-white bg-[#00875A] hover:bg-[#006B47] rounded-xl transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-1.5 py-3.5 px-5 text-sm font-semibold text-white bg-[#006C47] hover:bg-[#005638] rounded-full m3-spring active:scale-[0.97] cursor-pointer"
             >
               <span>{selectedTrack.title} Kursunu Uygulamada Aç</span>
               <ChevronRight className="w-4 h-4" />

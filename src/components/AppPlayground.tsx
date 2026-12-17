@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import {
   AlertCircle,
+  Award,
   CheckCircle2,
   Flame,
   Heart,
   Lightbulb,
   RotateCcw,
-  Sparkles,
   Volume2,
 } from 'lucide-react';
 import {
@@ -163,35 +163,35 @@ export function AppPlayground({
       : 'CHESS_MASTER';
 
   return (
-    <section id="atolye" className="py-16 sm:py-24 bg-white border-b border-[#BECAC2]">
+    <section id="atolye" className="py-16 sm:py-24 bg-white border-b border-[#D2DFD6]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#00875A] mb-2">
-              LessonScreen & Curriculum · Etkileşimli Önizleme
+            <p className="text-sm font-semibold text-[#006C47] mb-2">
+              Canlı Ders Masası
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141E19] text-balance">
-              Üç öğrenme parkurunu tarayıcıda deneyimleyin
+              Üç parkuru şimdi tarayıcıda dene
             </h2>
-            <p className="mt-3 text-base text-[#404B44] leading-relaxed">
-              Gerçek M3-Lingo müfredatından alınan hafıza rehberi, matematik işlem önceliği ve 8×8 satranç tahtası bulmacalarını çözerek XP kazanın.
+            <p className="mt-3 text-base text-[#3E4942] leading-relaxed">
+              Dünya dillerinden örnek sesli sorular, zihinden matematik işlemleri ve 8×8 satranç bulmacaları doğrudan burada çalışır.
             </p>
           </div>
 
           <div
             role="tablist"
             aria-label="Öğrenme parkuru"
-            className="inline-flex items-center gap-1 p-1 bg-[#EFF6F1] rounded-xl border border-[#BECAC2] self-start lg:self-auto"
+            className="inline-flex items-center gap-1.5 p-1.5 bg-[#EAF4EE] rounded-full border border-[#C4D3C9] self-start lg:self-auto"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === 'languages'}
               onClick={() => setActiveTab('languages')}
-              className={`px-4 py-2 text-sm font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-5 py-2.5 text-sm font-semibold rounded-full m3-spring active:scale-95 whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'languages'
-                  ? 'bg-[#00875A] text-white'
-                  : 'text-[#404B44] hover:text-[#141E19]'
+                  ? 'bg-[#006C47] text-white'
+                  : 'text-[#3E4942] hover:text-[#141E19]'
               }`}
             >
               Dünya Dilleri
@@ -201,10 +201,10 @@ export function AppPlayground({
               role="tab"
               aria-selected={activeTab === 'math'}
               onClick={() => setActiveTab('math')}
-              className={`px-4 py-2 text-sm font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-5 py-2.5 text-sm font-semibold rounded-full m3-spring active:scale-95 whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'math'
                   ? 'bg-[#3F4DE8] text-white'
-                  : 'text-[#404B44] hover:text-[#141E19]'
+                  : 'text-[#3E4942] hover:text-[#141E19]'
               }`}
             >
               Matematik
@@ -214,10 +214,10 @@ export function AppPlayground({
               role="tab"
               aria-selected={activeTab === 'chess'}
               onClick={() => setActiveTab('chess')}
-              className={`px-4 py-2 text-sm font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-5 py-2.5 text-sm font-semibold rounded-full m3-spring active:scale-95 whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'chess'
-                  ? 'bg-[#0D9488] text-white'
-                  : 'text-[#404B44] hover:text-[#141E19]'
+                  ? 'bg-[#0D7377] text-white'
+                  : 'text-[#3E4942] hover:text-[#141E19]'
               }`}
             >
               Satranç
@@ -225,15 +225,14 @@ export function AppPlayground({
           </div>
         </div>
 
-        {/* Gamification Top Strip */}
-        <div className="mb-6 bg-[#F6FBF8] border border-[#BECAC2] rounded-xl px-5 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-6 bg-[#EAF4EE] rounded-full px-6 py-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-5 text-sm font-semibold tabular-nums">
             <span className="inline-flex items-center gap-1.5 text-[#FF6B2B]">
               <Flame className="w-4 h-4 fill-[#FF6B2B]" />
               <span>{streak} Günlük Seri</span>
             </span>
             <span className="inline-flex items-center gap-1.5 text-[#00875A]">
-              <Sparkles className="w-4 h-4" />
+              <Award className="w-4 h-4" />
               <span>{xp} XP</span>
             </span>
             <span className="inline-flex items-center gap-1.5 text-[#E9355B]">
@@ -256,41 +255,40 @@ export function AppPlayground({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Interactive Main Stage */}
-          <div className="lg:col-span-8 bg-[#F6FBF8] border border-[#BECAC2] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-8 bg-[#EAF4EE] border border-[#C4D3C9] rounded-[32px] p-6 sm:p-8 flex flex-col justify-between gap-6">
             {activeTab === 'languages' && (
               <>
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                    <div className="inline-flex items-center gap-1 p-1 bg-white rounded-lg border border-[#BECAC2]">
+                    <div className="inline-flex items-center gap-1 p-1 bg-white rounded-full border border-[#C4D3C9]">
                       {LANGUAGE_SAMPLES.map((item, idx) => (
                         <button
                           key={item.id}
                           type="button"
                           onClick={() => setLangIndex(idx)}
-                          className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md cursor-pointer whitespace-nowrap shrink-0 ${
+                          className={`px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full m3-spring active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
                             langIndex === idx
-                              ? 'bg-[#00875A] text-white'
-                              : 'text-[#404B44] hover:text-[#141E19]'
+                              ? 'bg-[#006C47] text-white'
+                              : 'text-[#3E4942] hover:text-[#141E19]'
                           }`}
                         >
                           {item.languageName}
                         </button>
                       ))}
                     </div>
-                    <span className="text-xs font-medium text-[#404B44]">
+                    <span className="text-xs font-medium text-[#3E4942]">
                       {currentLang.nativeTitle}
                     </span>
                   </div>
 
-                  {/* LessonMemoryGuide Card */}
-                  <div className="bg-white border border-[#BECAC2] rounded-xl p-5 mb-6">
-                    <div className="text-xs font-semibold text-[#00875A] mb-1">
+                  <div className="bg-white rounded-[24px] p-5 mb-6">
+                    <div className="text-xs font-semibold text-[#006C47] mb-1">
                       Hafıza Rehberi · {currentLang.hookTitle}
                     </div>
                     <p className="text-sm text-[#141E19] leading-relaxed mb-3">
                       {currentLang.storyIntro}
                     </p>
-                    <div className="text-xs text-[#404B44] pt-3 border-t border-[#E8F0EB]">
+                    <div className="text-xs text-[#3E4942] pt-3 border-t border-[#E8F0EB]">
                       <strong className="text-[#141E19]">Altın Kural:</strong> {currentLang.goldenRule}
                     </div>
                   </div>
@@ -306,7 +304,7 @@ export function AppPlayground({
                     <button
                       type="button"
                       onClick={handleSpeak}
-                      className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#00875A] hover:bg-[#006B47] rounded-xl cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#006C47] hover:bg-[#005638] rounded-full m3-spring active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <Volume2 className="w-4 h-4" />
                       <span>Telaffuzu Dinle</span>
@@ -323,11 +321,11 @@ export function AppPlayground({
                       const isCorrect = idx === currentLang.correctIndex;
                       const answered = langSelectedOpt !== null;
 
-                      let style = 'bg-white border-[#BECAC2] text-[#141E19] hover:border-[#00875A]';
+                      let style = 'bg-white border-[#C4D3C9] text-[#141E19] hover:border-[#006C47]';
                       if (answered && selected && isCorrect) {
-                        style = 'bg-[#B7F4D8] border-[#00875A] text-[#002114]';
+                        style = 'bg-[#9CF5CA] border-[#006C47] text-[#002114]';
                       } else if (answered && selected && !isCorrect) {
-                        style = 'bg-[#FFDAD2] border-[#E64827] text-[#3D0600]';
+                        style = 'bg-[#FFDDD2] border-[#E64827] text-[#3D0600]';
                       }
 
                       return (
@@ -335,7 +333,7 @@ export function AppPlayground({
                           key={option}
                           type="button"
                           onClick={() => handleLangAnswer(idx)}
-                          className={`w-full text-left px-4 py-3 rounded-xl border text-sm font-medium flex items-center justify-between gap-3 transition-colors cursor-pointer ${style}`}
+                          className={`w-full text-left px-5 py-3.5 rounded-[22px] border text-sm font-medium flex items-center justify-between gap-3 m3-spring active:scale-[0.98] cursor-pointer ${style}`}
                         >
                           <span>{option}</span>
                           {answered && selected && isCorrect && (
@@ -368,40 +366,40 @@ export function AppPlayground({
               <>
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                    <div className="inline-flex items-center gap-1 p-1 bg-white rounded-lg border border-[#BECAC2]">
+                    <div className="inline-flex items-center gap-1 p-1 bg-white rounded-full border border-[#C4D3C9]">
                       {MATH_SAMPLES.map((item, idx) => (
                         <button
                           key={item.id}
                           type="button"
                           onClick={() => setMathIndex(idx)}
-                          className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md cursor-pointer whitespace-nowrap shrink-0 ${
+                          className={`px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full m3-spring active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
                             mathIndex === idx
                               ? 'bg-[#3F4DE8] text-white'
-                              : 'text-[#404B44] hover:text-[#141E19]'
+                              : 'text-[#3E4942] hover:text-[#141E19]'
                           }`}
                         >
                           Soru {idx + 1}
                         </button>
                       ))}
                     </div>
-                    <span className="text-xs font-medium text-[#404B44]">
+                    <span className="text-xs font-medium text-[#3E4942]">
                       {currentMath.unitTitle}
                     </span>
                   </div>
 
-                  <div className="bg-white border border-[#BECAC2] rounded-xl p-5 mb-6">
+                  <div className="bg-white rounded-[24px] p-5 mb-6">
                     <div className="text-xs font-semibold text-[#3F4DE8] mb-1">
                       Hafıza Kancası · {currentMath.hookTitle}
                     </div>
                     <p className="text-sm text-[#141E19] leading-relaxed mb-2">
                       {currentMath.storyIntro}
                     </p>
-                    <p className="text-xs text-[#404B44] pt-2 border-t border-[#E8F0EB]">
+                    <p className="text-xs text-[#3E4942] pt-2 border-t border-[#E8F0EB]">
                       <strong>Altın Kural:</strong> {currentMath.goldenRule}
                     </p>
                   </div>
 
-                  <div className="bg-[#141E19] text-white rounded-xl p-6 text-center mb-5">
+                  <div className="bg-[#141E19] text-white rounded-[26px] p-6 text-center mb-5">
                     <div className="text-xs text-[#BECAC2] mb-2">İfadenin sonucunu bul</div>
                     <div className="font-mono text-2xl sm:text-3xl font-bold tracking-wider tabular-nums">
                       {currentMath.equationDisplay}
@@ -412,11 +410,11 @@ export function AppPlayground({
                     {currentMath.quickChoices.map((choice) => {
                       const selected = mathSelected === choice;
                       const isCorrect = choice === currentMath.correctAnswer;
-                      let style = 'bg-white border-[#BECAC2] text-[#141E19] hover:border-[#3F4DE8]';
+                      let style = 'bg-white border-[#C4D3C9] text-[#141E19] hover:border-[#3F4DE8]';
                       if (selected && isCorrect) {
-                        style = 'bg-[#B7F4D8] border-[#00875A] text-[#002114]';
+                        style = 'bg-[#9CF5CA] border-[#006C47] text-[#002114]';
                       } else if (selected && !isCorrect) {
-                        style = 'bg-[#FFDAD2] border-[#E64827] text-[#3D0600]';
+                        style = 'bg-[#FFDDD2] border-[#E64827] text-[#3D0600]';
                       }
 
                       return (
@@ -424,7 +422,7 @@ export function AppPlayground({
                           key={choice}
                           type="button"
                           onClick={() => handleMathAnswer(choice)}
-                          className={`py-3.5 px-4 rounded-xl border font-mono text-lg font-bold tabular-nums transition-colors cursor-pointer ${style}`}
+                          className={`py-3.5 px-4 rounded-full border font-mono text-lg font-bold tabular-nums m3-spring active:scale-95 cursor-pointer ${style}`}
                         >
                           {choice}
                         </button>
@@ -460,16 +458,16 @@ export function AppPlayground({
               <>
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                    <div className="inline-flex items-center gap-1 p-1 bg-white rounded-lg border border-[#BECAC2]">
+                    <div className="inline-flex items-center gap-1 p-1 bg-white rounded-full border border-[#C4D3C9]">
                       {CHESS_PUZZLES.map((item, idx) => (
                         <button
                           key={item.id}
                           type="button"
                           onClick={() => setChessIndex(idx)}
-                          className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md cursor-pointer whitespace-nowrap shrink-0 ${
+                          className={`px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full m3-spring active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
                             chessIndex === idx
-                              ? 'bg-[#0D9488] text-white'
-                              : 'text-[#404B44] hover:text-[#141E19]'
+                              ? 'bg-[#0D7377] text-white'
+                              : 'text-[#3E4942] hover:text-[#141E19]'
                           }`}
                         >
                           Bulmaca {idx + 1}
@@ -477,7 +475,7 @@ export function AppPlayground({
                       ))}
                     </div>
                     <span className="text-xs font-medium text-[#404B44]">
-                      ChessBoardComposable · 8×8
+                      8×8 Taktik Tahtası
                     </span>
                   </div>
 
@@ -604,7 +602,7 @@ export function AppPlayground({
           </div>
 
           {/* Right Companion Panel: Live Mascot Reaction */}
-          <div className="lg:col-span-4 bg-[#EFF6F1] border border-[#BECAC2] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-4 bg-[#DDE1FF]/45 border border-[#C7CDF5] rounded-[32px] p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="flex flex-col items-center text-center">
               <M3LingoMascotSvg
                 shape={mascotShape}
@@ -630,10 +628,9 @@ export function AppPlayground({
               </p>
             </div>
 
-            <div className="bg-white border border-[#BECAC2] rounded-xl p-4 space-y-2 text-xs text-[#404B44]">
-              <div className="font-semibold text-[#141E19]">Uygulama Mekanikleri</div>
-              <p>· Doğru yanıtlar anında XP kazandırır ve maskotu kutlama moduna geçirir.</p>
-              <p>· Yanlış denemelerde kalp eksilir; ders sonu seri paylaşım kartı güncellenir.</p>
+            <div className="pt-4 border-t border-[#BECAC2] space-y-1.5 text-xs text-[#404B44]">
+              <div className="font-semibold text-[#141E19]">İpucu</div>
+              <p>Doğru yanıtlar anında puan kazandırır ve yukarıdaki maskot tepkisini değiştirir.</p>
             </div>
           </div>
         </div>

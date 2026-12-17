@@ -470,8 +470,8 @@ export function SmartBoardMode({
       <section id="akilli-tahta" className="py-16 sm:py-24 bg-[#141E19] text-white border-b border-[#232D27]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <p className="text-sm font-medium text-[#49E8A8]">
-              ClassroomSection · Etkileşimli Sınıf Deneyimi
+            <p className="text-sm font-semibold text-[#9CF5CA]">
+              Etkileşimli Sınıf Deneyimi
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white text-balance">
               Sınıfta projeksiyon ve dokunmatik tahta için Akıllı Tahta Modu
@@ -486,10 +486,10 @@ export function SmartBoardMode({
                   setActivityTab('games');
                   onOpen();
                 }}
-                className="inline-flex items-center gap-2.5 px-6 py-4 text-base font-semibold text-[#002114] bg-[#49E8A8] hover:bg-[#34E89E] rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2.5 px-7 py-4 text-base font-semibold text-[#002114] bg-[#9CF5CA] hover:bg-[#7DE8B7] rounded-full m3-spring active:scale-[0.96] cursor-pointer whitespace-nowrap shrink-0"
               >
                 <MonitorPlay className="w-5 h-5" />
-                <span>Sınıf Oyunları & Tahtayı Aç</span>
+                <span>Sınıf Oyunları &amp; Tahtayı Aç</span>
               </button>
               <button
                 type="button"
@@ -497,7 +497,7 @@ export function SmartBoardMode({
                   setActivityTab('language');
                   onOpen();
                 }}
-                className="inline-flex items-center gap-2 px-5 py-4 text-sm sm:text-base font-semibold text-white bg-[#19221D] hover:bg-[#232D27] border border-[#2D3832] rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-6 py-4 text-sm sm:text-base font-semibold text-white bg-[#1D2822] hover:bg-[#26342C] border border-[#324038] rounded-full m3-spring active:scale-[0.96] cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>Öğrenme Tahtasıyla Başlat</span>
               </button>
@@ -505,32 +505,32 @@ export function SmartBoardMode({
           </div>
 
           <div className="lg:col-span-5 grid grid-cols-2 gap-3.5 text-sm">
-            <div className="bg-[#19221D] border border-[#2D3832] rounded-xl p-5">
-              <div className="font-display text-lg font-bold text-white mb-1">
+            <div className="bg-[#1B2620] border border-[#2D3832] rounded-[28px] p-5">
+              <div className="font-display text-lg font-bold text-[#9CF5CA] mb-1">
                 25 Sınıf Oyunu
               </div>
               <p className="text-xs text-[#BCCAC0] leading-relaxed">
                 Kelime Eşleştirme, Şans Çarkı, XOX Savaşı, Takım Zili, Balon Patlatma, Hazine Sandıkları ve 19 oyunla grup yarışmaları yapın.
               </p>
             </div>
-            <div className="bg-[#19221D] border border-[#2D3832] rounded-xl p-5">
-              <div className="font-display text-lg font-bold text-white mb-1">
+            <div className="bg-[#1B2620] border border-[#2D3832] rounded-[28px] p-5">
+              <div className="font-display text-lg font-bold text-[#DDE1FF] mb-1">
                 Çizim Kalemi
               </div>
               <p className="text-xs text-[#BCCAC0] leading-relaxed">
                 4 farklı renkte doğrudan tahta üzerine yazı yazın, altını çizin veya şekil çizin.
               </p>
             </div>
-            <div className="bg-[#19221D] border border-[#2D3832] rounded-xl p-5">
-              <div className="font-display text-lg font-bold text-white mb-1">
+            <div className="bg-[#1B2620] border border-[#2D3832] rounded-[28px] p-5">
+              <div className="font-display text-lg font-bold text-[#C4F2EE] mb-1">
                 Takım XP Sırası
               </div>
               <p className="text-xs text-[#BCCAC0] leading-relaxed">
                 Oyunlarda Grup A ve Grup B sırayla oynar; doğru yanıtlar otomatik olarak aktif gruba XP ekler.
               </p>
             </div>
-            <div className="bg-[#19221D] border border-[#2D3832] rounded-xl p-5">
-              <div className="font-display text-lg font-bold text-white mb-1">
+            <div className="bg-[#1B2620] border border-[#2D3832] rounded-[28px] p-5">
+              <div className="font-display text-lg font-bold text-[#FFDDD2] mb-1">
                 Sınıf Sayacı
               </div>
               <p className="text-xs text-[#BCCAC0] leading-relaxed">
@@ -578,10 +578,10 @@ export function SmartBoardMode({
                       setSelectedPurpose(null);
                     }}
                     title="Sınıf, program, dil, tema ve amacı değiştir"
-                    className={`px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl border cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+                    className={`px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full border m3-spring active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
                       darkBoard
-                        ? 'bg-[#19221D] border-[#2D3832] text-[#49E8A8] hover:border-[#49E8A8]'
-                        : 'bg-[#EFF6F1] border-[#BECAC2] text-[#00875A] hover:border-[#00875A]'
+                        ? 'bg-[#19221D] border-[#2D3832] text-[#9CF5CA] hover:border-[#9CF5CA]'
+                        : 'bg-[#EAF4EE] border-[#C4D3C9] text-[#006C47] hover:border-[#006C47]'
                     }`}
                   >
                     {gradeLabel} · Değiştir
@@ -590,8 +590,8 @@ export function SmartBoardMode({
                   <div
                     role="tablist"
                     aria-label="Tahta modları"
-                    className={`inline-flex items-center gap-1 p-1 rounded-xl border ${
-                      darkBoard ? 'bg-[#0D1411] border-[#2D3832]' : 'bg-[#EFF6F1] border-[#BECAC2]'
+                    className={`inline-flex items-center gap-1 p-1 rounded-full border ${
+                      darkBoard ? 'bg-[#0D1411] border-[#2D3832]' : 'bg-[#EAF4EE] border-[#C4D3C9]'
                     }`}
                   >
                     {(
@@ -611,12 +611,12 @@ export function SmartBoardMode({
                           role="tab"
                           aria-selected={active}
                           onClick={() => setActivityTab(tab.id)}
-                          className={`px-3.5 py-2.5 text-sm font-semibold rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+                          className={`px-4 py-2 text-sm font-semibold rounded-full m3-spring active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
                             active
-                              ? 'bg-[#00875A] text-white'
+                              ? 'bg-[#006C47] text-white'
                               : darkBoard
                               ? 'text-[#BCCAC0] hover:text-white'
-                              : 'text-[#404B44] hover:text-[#141E19]'
+                              : 'text-[#3E4942] hover:text-[#141E19]'
                           }`}
                         >
                           {tab.label}
@@ -732,10 +732,10 @@ export function SmartBoardMode({
                   {GRADE_GROUPS.map((group) => (
                     <div
                       key={group.tier}
-                      className={`rounded-2xl border p-5 sm:p-6 space-y-4 ${
+                      className={`rounded-[32px] border p-6 space-y-4 ${
                         darkBoard
                           ? 'bg-[#151D19] border-[#2D3832]'
-                          : 'bg-white border-[#BECAC2]'
+                          : 'bg-white border-[#C4D3C9]'
                       }`}
                     >
                       <div>
@@ -749,10 +749,10 @@ export function SmartBoardMode({
                             key={grade}
                             type="button"
                             onClick={() => handleChooseGrade(grade)}
-                            className={`min-h-[52px] px-4 py-3 rounded-xl border font-display text-base font-bold transition-colors cursor-pointer ${
+                            className={`min-h-[52px] px-4 py-3 rounded-full border font-display text-base font-bold m3-spring active:scale-95 cursor-pointer ${
                               darkBoard
-                                ? 'bg-[#0D1411] border-[#2D3832] text-white hover:bg-[#00875A] hover:border-[#00875A]'
-                                : 'bg-[#F6FBF8] border-[#BECAC2] text-[#141E19] hover:bg-[#00875A] hover:text-white hover:border-[#00875A]'
+                                ? 'bg-[#0D1411] border-[#2D3832] text-white hover:bg-[#006C47] hover:border-[#006C47]'
+                                : 'bg-[#EAF4EE] border-[#C4D3C9] text-[#141E19] hover:bg-[#006C47] hover:text-white hover:border-[#006C47]'
                             }`}
                           >
                             {grade}

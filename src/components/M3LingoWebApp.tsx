@@ -703,13 +703,13 @@ export function M3LingoWebApp({
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-[#00875A]">
-                    Material 3 Expressive · M3-Lingo Web Uygulaması
+                    M3-Lingo · Hoş Geldin
                   </p>
                   <h2 className="font-display text-2xl sm:text-3xl font-bold mt-1 text-balance">
-                    Hesabını seç, programını belirle ve öğrenmeye başla
+                    Hesabını seç, programını belirle ve başla
                   </h2>
                   <p className="text-sm opacity-75 mt-1">
-                    Google hesabınla ilerlemeni bulutta sakla veya misafir girişiyle anında başla.
+                    Google ile ilerlemeni bulutta sakla ya da misafir olarak hemen ders aç.
                   </p>
                 </div>
               </div>
@@ -728,7 +728,7 @@ export function M3LingoWebApp({
             <div className={`rounded-[26px] border p-5 space-y-4 ${m3Tonal}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="font-display text-base font-bold">
-                  1. Giriş Yöntemi (Google veya Misafir)
+                  1. Nasıl devam etmek istersin?
                 </div>
                 {firebaseUser && (
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00875A]">
@@ -776,7 +776,7 @@ export function M3LingoWebApp({
                   }`}
                 >
                   <User className="w-4 h-4" />
-                  <span>Misafir Girişi (Hesapsız)</span>
+                  <span>Misafir Olarak Başla</span>
                 </button>
               </div>
 
@@ -835,7 +835,7 @@ export function M3LingoWebApp({
             {/* Step 2: Standart vs ÇYD Selection */}
             <div className="space-y-4">
               <div className="font-display text-base font-bold">
-                2. Öğrenme Programını Seç (Standart mı, ÇYD mi?)
+                2. Öğrenme Programın
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -1403,7 +1403,7 @@ export function M3LingoWebApp({
                           </div>
                           <div>
                             <div className="text-xs font-semibold text-[#3F4DE8]">
-                              AiTutorRepository · İstenen Her Dilde Anlık Ders
+                              İstediğin Dilde Anlık Ders
                             </div>
                             <h2 className="font-display text-2xl font-bold mt-0.5">
                               Yapay Zeka Öğretmen
@@ -1823,7 +1823,7 @@ export function M3LingoWebApp({
                       <div className="rounded-[32px] bg-[#141E19] text-white p-6 flex flex-wrap items-center justify-between gap-4 border border-[#2D3832]">
                         <div>
                           <div className="text-xs font-semibold text-[#49E8A8]">
-                            StreakShareScreen · Başarı Kartın
+                            Başarı Kartın
                           </div>
                           <div className="font-display text-xl font-bold mt-0.5 tabular-nums">
                             {streak} Günlük Seri · {xp} Toplam XP
@@ -1979,7 +1979,7 @@ export function M3LingoWebApp({
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <div className="text-xs font-semibold text-[#00875A]">
-                      CoursePickerSheet · Program & Kurs Seçimi
+                      Program &amp; Kurs Seçimi
                     </div>
                     <h3 className="font-display text-xl font-bold">
                       Standart veya ÇYD (2 Dil) Seçin
