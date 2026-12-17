@@ -776,7 +776,11 @@ export function WebAppLessonPlayer({
                           if (chessSolved) {
                             if (sq === lesson.chessExpectedFrom) piece = undefined;
                             if (sq === lesson.chessExpectedTo && lesson.chessExpectedFrom) {
-                              piece = lesson.chessBoard?.[lesson.chessExpectedFrom];
+                              const moved = lesson.chessBoard?.[lesson.chessExpectedFrom];
+                              piece =
+                                moved?.type === 'P' && lesson.chessExpectedTo.endsWith('8')
+                                  ? { type: 'Q', color: 'W', symbol: '♕', label: 'Vezir (Terfi)' }
+                                  : moved;
                             }
                           }
 

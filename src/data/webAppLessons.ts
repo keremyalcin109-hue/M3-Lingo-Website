@@ -5,6 +5,7 @@ import {
   MATH_UNIT_LIST,
 } from './m3LingoData';
 import { SMART_BOARD_LANGUAGES } from './smartBoardGrades';
+import { LANGUAGE_UNITS_EXPANSION } from './languageUnitsExpansion';
 
 export type WebLessonKind = 'language' | 'math' | 'chess';
 
@@ -51,140 +52,18 @@ export interface WebAppLesson {
   isAiGenerated?: boolean;
 }
 
-const LANGUAGE_EXTRA_WORDS_BY_LANG: Record<string, LessonPair[][]> = {
-  english: [
-    [
-      { id: 'u1', left: 'Hello', right: 'Merhaba' },
-      { id: 'u2', left: 'Please', right: 'Lütfen' },
-      { id: 'u3', left: 'Thank you', right: 'Teşekkürler' },
-      { id: 'u4', left: 'Excuse me', right: 'Affedersiniz' },
-    ],
-    [
-      { id: 'u5', left: 'Breakfast', right: 'Kahvaltı' },
-      { id: 'u6', left: 'Schedule', right: 'Program' },
-      { id: 'u7', left: 'Tomorrow', right: 'Yarın' },
-      { id: 'u8', left: 'Station', right: 'İstasyon' },
-    ],
-    [
-      { id: 'u9', left: 'Discover', right: 'Keşfetmek' },
-      { id: 'u10', left: 'Library', right: 'Kütüphane' },
-      { id: 'u11', left: 'Adventure', right: 'Macera' },
-      { id: 'u12', left: 'Thoughtful', right: 'Düşünceli' },
-    ],
-  ],
-  spanish: [
-    [
-      { id: 's1', left: 'Hola', right: 'Merhaba' },
-      { id: 's2', left: 'Gracias', right: 'Teşekkürler' },
-      { id: 's3', left: 'Por favor', right: 'Lütfen' },
-      { id: 's4', left: 'Buenos días', right: 'Günaydın' },
-    ],
-    [
-      { id: 's5', left: 'Viaje', right: 'Yolculuk' },
-      { id: 's6', left: 'Escuela', right: 'Okul' },
-      { id: 's7', left: 'Amigo', right: 'Arkadaş' },
-      { id: 's8', left: 'Ciudad', right: 'Şehir' },
-    ],
-  ],
-  german: [
-    [
-      { id: 'g1', left: 'Hallo', right: 'Merhaba' },
-      { id: 'g2', left: 'Danke', right: 'Teşekkürler' },
-      { id: 'g3', left: 'Bitte', right: 'Lütfen' },
-      { id: 'g4', left: 'Guten Tag', right: 'İyi günler' },
-    ],
-    [
-      { id: 'g5', left: 'Freund', right: 'Arkadaş' },
-      { id: 'g6', left: 'Wasser', right: 'Su' },
-      { id: 'g7', left: 'Buch', right: 'Kitap' },
-      { id: 'g8', left: 'Bahnhof', right: 'Tren garı' },
-    ],
-  ],
-  french: [
-    [
-      { id: 'f1', left: 'Bonjour', right: 'Günaydın / İyi günler' },
-      { id: 'f2', left: 'Merci', right: 'Teşekkürler' },
-      { id: 'f3', left: "S'il vous plaît", right: 'Lütfen' },
-      { id: 'f4', left: 'Au revoir', right: 'Hoşça kal' },
-    ],
-    [
-      { id: 'f5', left: 'Pain', right: 'Ekmek' },
-      { id: 'f6', left: 'École', right: 'Okul' },
-      { id: 'f7', left: 'Ville', right: 'Şehir' },
-      { id: 'f8', left: 'Temps', right: 'Zaman' },
-    ],
-  ],
-  japanese: [
-    [
-      { id: 'j1', left: 'Konnichiwa', right: 'Merhaba' },
-      { id: 'j2', left: 'Arigatou', right: 'Teşekkürler' },
-      { id: 'j3', left: 'Sumimasen', right: 'Affedersiniz' },
-      { id: 'j4', left: 'Sayounara', right: 'Hoşça kal' },
-    ],
-    [
-      { id: 'j5', left: 'Tomodachi', right: 'Arkadaş' },
-      { id: 'j6', left: 'Eki', right: 'İstasyon' },
-      { id: 'j7', left: 'Mizu', right: 'Su' },
-      { id: 'j8', left: 'Hon', right: 'Kitap' },
-    ],
-  ],
-  korean: [
-    [
-      { id: 'k1', left: 'Annyeonghaseyo', right: 'Merhaba' },
-      { id: 'k2', left: 'Gamsahamnida', right: 'Teşekkür ederim' },
-      { id: 'k3', left: 'Chingu', right: 'Arkadaş' },
-      { id: 'k4', left: 'Juseyo', right: 'Lütfen veriniz' },
-    ],
-  ],
-  arabic: [
-    [
-      { id: 'a1', left: 'Marhaba', right: 'Merhaba' },
-      { id: 'a2', left: 'Shukran', right: 'Teşekkürler' },
-      { id: 'a3', left: 'Min fadlik', right: 'Lütfen' },
-      { id: 'a4', left: 'Sabah al-khayr', right: 'Günaydın' },
-    ],
-  ],
-  italian: [
-    [
-      { id: 'i1', left: 'Ciao', right: 'Merhaba' },
-      { id: 'i2', left: 'Grazie', right: 'Teşekkürler' },
-      { id: 'i3', left: 'Per favore', right: 'Lütfen' },
-      { id: 'i4', left: 'Buongiorno', right: 'Günaydın' },
-    ],
-  ],
-  chinese: [
-    [
-      { id: 'c1', left: 'Nǐ hǎo', right: 'Merhaba' },
-      { id: 'c2', left: 'Xièxie', right: 'Teşekkürler' },
-      { id: 'c3', left: 'Qǐng', right: 'Lütfen' },
-      { id: 'c4', left: 'Zàijiàn', right: 'Hoşça kal' },
-    ],
-  ],
-  portuguese: [
-    [
-      { id: 'p1', left: 'Olá', right: 'Merhaba' },
-      { id: 'p2', left: 'Obrigado', right: 'Teşekkürler' },
-      { id: 'p3', left: 'Por favor', right: 'Lütfen' },
-      { id: 'p4', left: 'Bom dia', right: 'Günaydın' },
-    ],
-  ],
-  russian: [
-    [
-      { id: 'r1', left: 'Privet', right: 'Merhaba' },
-      { id: 'r2', left: 'Spasibo', right: 'Teşekkürler' },
-      { id: 'r3', left: 'Pozhaluysta', right: 'Lütfen' },
-      { id: 'r4', left: 'Dobroye utro', right: 'Günaydın' },
-    ],
-  ],
-  turkish: [
-    [
-      { id: 't1', left: 'Merhaba', right: 'Hello' },
-      { id: 't2', left: 'Teşekkürler', right: 'Thank you' },
-      { id: 't3', left: 'Lütfen', right: 'Please' },
-      { id: 't4', left: 'Günaydın', right: 'Good morning' },
-    ],
-  ],
-};
+function rotateQuizOptions(
+  options: string[],
+  correctIndex: number,
+  seed: number
+): { options: string[]; correctIndex: number } {
+  if (options.length <= 1) return { options, correctIndex };
+  const shift = ((seed % options.length) + options.length) % options.length;
+  if (shift === 0) return { options, correctIndex };
+  const rotated = options.map((_, i) => options[(i - shift + options.length) % options.length]);
+  const nextCorrect = (correctIndex + shift) % options.length;
+  return { options: rotated, correctIndex: nextCorrect };
+}
 
 const MATH_UNIT_DATA: {
   hookTitle: string;
@@ -623,6 +502,60 @@ const CHESS_UNIT_PUZZLES: {
     quizExplanation: 'c3 karesindeki beyaz fil g7 karesini koruduğu için şah veziri alamaz.',
   },
   {
+    hookTitle: 'Açılış Tuzağı: f7 Zayıf Karesi',
+    storyIntro: 'Oyunun başında f7 (ve beyaz için f2) karesini sadece şah korur! Fil ve veziri aynı kareye hedefleyerek yıldırım matı yapabilirsin.',
+    goldenRule: 'f7 karesine fil + vezir bataryası kurmak açılıştaki en hızlı mat tehdididir.',
+    prompt: 'Beyaz oynar · h5 karesindeki veziri f7 karesine götürerek mat et:',
+    expectedFrom: 'h5',
+    expectedTo: 'f7',
+    board: {
+      e8: { type: 'K', color: 'B', symbol: '♚', label: 'Siyah Şah' },
+      d8: { type: 'Q', color: 'B', symbol: '♛', label: 'Siyah Vezir' },
+      f8: { type: 'B', color: 'B', symbol: '♝', label: 'Siyah Fil' },
+      d7: { type: 'P', color: 'B', symbol: '♟', label: 'Siyah Piyon' },
+      e7: { type: 'P', color: 'B', symbol: '♟', label: 'Siyah Piyon' },
+      h5: { type: 'Q', color: 'W', symbol: '♕', label: 'Beyaz Vezir' },
+      c4: { type: 'B', color: 'W', symbol: '♗', label: 'Beyaz Fil' },
+      e1: { type: 'K', color: 'W', symbol: '♔', label: 'Beyaz Şah' },
+    },
+    pairs: [
+      { id: 'c2-1', left: 'f7 / f2 Karesi', right: 'Başlangıçta yalnızca şah korur' },
+      { id: 'c2-2', left: 'Çoban Matı', right: 'Vezir + Fil ile 4 hamlede mat' },
+      { id: 'c2-3', left: 'Merkez Kareler', right: 'e4, d4, e5, d5' },
+      { id: 'c2-4', left: 'Gelişim', right: 'At ve filleri erkenden oyuna sokmak' },
+    ],
+    quizPrompt: 'Oyun başında neden f7 karesi en zayıf noktadır?',
+    quizOptions: ['Yalnızca siyah şah tarafından korunduğu için', 'Kale koruduğu için', 'Tahtanın köşesinde olduğu için'],
+    quizCorrectIndex: 0,
+    quizExplanation: 'f7 karesini açılışta sadece şah korur; iki taşla saldırınca mat tehdidi doğar.',
+  },
+  {
+    hookTitle: 'Uzun Çapraz Fil Keskin Nişancısı',
+    storyIntro: 'Filler uzun açık çaprazlarda lazer gibi çalışır! b2’deki fil g1’deki kalenin desteğiyle köşedeki şahı tek hamlede mat edebilir.',
+    goldenRule: 'b2-g7-h8 ve g2-b7-a8 uzun çaprazlarına yerleşen fil tüm tahtayı kontrol eder.',
+    prompt: 'Beyaz oynar · b2 karesindeki fili g7 karesine sürerek uzun çapraz matı yap:',
+    expectedFrom: 'b2',
+    expectedTo: 'g7',
+    board: {
+      h8: { type: 'K', color: 'B', symbol: '♚', label: 'Siyah Şah' },
+      f8: { type: 'R', color: 'B', symbol: '♜', label: 'Siyah Kale' },
+      h7: { type: 'P', color: 'B', symbol: '♟', label: 'Siyah Piyon' },
+      b2: { type: 'B', color: 'W', symbol: '♗', label: 'Beyaz Fil' },
+      g1: { type: 'R', color: 'W', symbol: '♖', label: 'Beyaz Kale' },
+      a1: { type: 'K', color: 'W', symbol: '♔', label: 'Beyaz Şah' },
+    },
+    pairs: [
+      { id: 'c3-1', left: 'Uzun Çapraz', right: 'a1-h8 veya h1-a8 hattı' },
+      { id: 'c3-2', left: 'Fianchetto', right: 'Fili b2 veya g2 karesine geliştirme' },
+      { id: 'c3-3', left: 'Koordinat Sistemi', right: 'Harf (a-h) + Sayı (1-8)' },
+      { id: 'c3-4', left: 'Renk Uyumu', right: 'Fil başladığı kare renginden çıkmaz' },
+    ],
+    quizPrompt: 'b2 karesindeki fil aynı oyunda hangi kareye ASLA gidemez?',
+    quizOptions: ['h1 (beyaz kare)', 'g7 (koyu kare)', 'd4 (koyu kare)'],
+    quizCorrectIndex: 0,
+    quizExplanation: 'b2 koyu renkli karedir; fil yalnızca koyu renkli çaprazlarda hareket eder.',
+  },
+  {
     hookTitle: 'Koridor (Arka Sıra) Matı',
     storyIntro: 'Rok yapmış bir şah kendi piyon duvarının arkasında güvende sanır ama piyonlar aynı zamanda kendi şahının kaçışını tıkar!',
     goldenRule: 'Kale 8. yataya indiğinde piyonlar şahın önünü kapatıyorsa tek hamlede mat olur.',
@@ -638,10 +571,10 @@ const CHESS_UNIT_PUZZLES: {
       g1: { type: 'K', color: 'W', symbol: '♔', label: 'Beyaz Şah' },
     },
     pairs: [
-      { id: 'c2-1', left: 'Arka Sıra Matı', right: '8. yatay koridorunda sıkıştırma' },
-      { id: 'c2-2', left: 'Hava Deliği (Luft)', right: 'h6 veya g6 piyon sürüşü' },
-      { id: 'c2-3', left: 'Ka8#', right: 'Kale ile mat notasyonu' },
-      { id: 'c2-4', left: '0-0', right: 'Kısa Rok' },
+      { id: 'c4-1', left: 'Arka Sıra Matı', right: '8. yatay koridorunda sıkıştırma' },
+      { id: 'c4-2', left: 'Hava Deliği (Luft)', right: 'h6 veya g6 piyon sürüşü' },
+      { id: 'c4-3', left: 'Ka8#', right: 'Kale ile mat notasyonu' },
+      { id: 'c4-4', left: '0-0', right: 'Kısa Rok' },
     ],
     quizPrompt: 'Arka sıra matından korunmak için en pratik önlem nedir?',
     quizOptions: ['Piyonlardan birini sürerek şaha kaçış karesi açmak', 'Tüm taşları feda etmek', 'Piyonları geri çekmek'],
@@ -662,15 +595,194 @@ const CHESS_UNIT_PUZZLES: {
       e1: { type: 'K', color: 'W', symbol: '♔', label: 'Beyaz Şah' },
     },
     pairs: [
-      { id: 'c3-1', left: 'Çatal (Fork)', right: 'Tek taşla iki hedefe saldırı' },
-      { id: 'c3-2', left: 'Aile Çatalı', right: 'Şah, Vezir ve Kaleye çatal' },
-      { id: 'c3-3', left: 'Atın Özelliği', right: 'Taşların üzerinden atlar' },
-      { id: 'c3-4', left: 'Şah Çekme', right: 'Rakibin öncelikli savunma zorunluluğu' },
+      { id: 'c5-1', left: 'Çatal (Fork)', right: 'Tek taşla iki hedefe saldırı' },
+      { id: 'c5-2', left: 'Aile Çatalı', right: 'Şah, Vezir ve Kaleye çatal' },
+      { id: 'c5-3', left: 'Atın Özelliği', right: 'Taşların üzerinden atlar' },
+      { id: 'c5-4', left: 'Şah Çekme', right: 'Rakibin öncelikli savunma zorunluluğu' },
     ],
     quizPrompt: 'At çatalını diğer taşların saldırısından ayıran en önemli özellik nedir?',
     quizOptions: ['Araya taş kapatarak engellenememesi', 'Yatay hareket etmesi', 'Çapraz gitmesi'],
     quizCorrectIndex: 0,
     quizExplanation: 'At şah çektiğinde araya taş konulamaz; ya şah kaçar ya at alınır.',
+  },
+  {
+    hookTitle: 'Ölümcül Şiş (Skewer) Taktiği',
+    storyIntro: 'Şiş taktiği açmazın tersidir: Değerli taş öndedir! Şah çekip onu kenara çekilmeye zorladığında arkasındaki kaleyi bedavaya alırsın.',
+    goldenRule: 'Şah ve arkasındaki kale aynı çaprazda hizalandığında fil şişi yıkıcıdır.',
+    prompt: 'Beyaz oynar · b3 karesindeki fili d5 karesine getirerek Şah-Kale şişi kur:',
+    expectedFrom: 'b3',
+    expectedTo: 'd5',
+    board: {
+      f7: { type: 'K', color: 'B', symbol: '♚', label: 'Siyah Şah' },
+      g8: { type: 'R', color: 'B', symbol: '♜', label: 'Siyah Kale' },
+      b3: { type: 'B', color: 'W', symbol: '♗', label: 'Beyaz Fil' },
+      g1: { type: 'K', color: 'W', symbol: '♔', label: 'Beyaz Şah' },
+    },
+    pairs: [
+      { id: 'c6-1', left: 'Şiş (Skewer)', right: 'Öndeki değerli taş çekilir, arkadaki düşer' },
+      { id: 'c6-2', left: 'Mutlak Açmaz', right: 'Şahı açtığı için hiç kıpırdayamayan taş' },
+      { id: 'c6-3', left: 'Göreli Açmaz', right: 'Arkasında Vezir veya Kale olan taş' },
+      { id: 'c6-4', left: 'Çapraz Hizalama', right: 'd5-f7-g8 fil hattı' },
+    ],
+    quizPrompt: 'Açmaz (Pin) ile Şiş (Skewer) arasındaki temel fark nedir?',
+    quizOptions: ['Şişte daha değerli taş öndedir ve çekilmek zorundadır', 'Şiş yalnızca atla yapılır', 'Açmazda şah çekilmez'],
+    quizCorrectIndex: 0,
+    quizExplanation: 'Şişte öndeki taş (ör. Şah/Vezir) çekilince arkadaki taş düşer.',
+  },
+  {
+    hookTitle: 'Boğmaca Matı (Smothered Mate)',
+    storyIntro: 'Siyah şah kendi kale ve piyonlarının arasına sıkışmış durumda. Bir at sıçrayıp şah çekerse hiç kimse onu engelleyemez!',
+    goldenRule: 'Şahın tüm kaçış kareleri kendi taşlarıyla tıkalıysa tek bir at mat edebilir.',
+    prompt: 'Beyaz oynar · g5 karesindeki atı f7 karesine zıplatarak Boğmaca Matı yap:',
+    expectedFrom: 'g5',
+    expectedTo: 'f7',
+    board: {
+      h8: { type: 'K', color: 'B', symbol: '♚', label: 'Siyah Şah' },
+      g8: { type: 'R', color: 'B', symbol: '♜', label: 'Siyah Kale' },
+      g7: { type: 'P', color: 'B', symbol: '♟', label: 'Siyah Piyon' },
+      h7: { type: 'P', color: 'B', symbol: '♟', label: 'Siyah Piyon' },
+      g5: { type: 'N', color: 'W', symbol: '♘', label: 'Beyaz At' },
+      g1: { type: 'K', color: 'W', symbol: '♔', label: 'Beyaz Şah' },
+    },
+    pairs: [
+      { id: 'c7-1', left: 'Boğmaca Matı', right: 'Şah kendi taşlarıyla boğulur' },
+      { id: 'c7-2', left: 'Af7#', right: 'At ile tek hamlede boğmaca matı' },
+      { id: 'c7-3', left: 'Açarak Şah', right: 'Öndeki taş çekilince arkadakinin şah demesi' },
+      { id: 'c7-4', left: 'Çifte Şah', right: 'Aynı anda iki taşla şah (yalnız şah kaçar)' },
+    ],
+    quizPrompt: 'Çifte şah (Double Check) durumunda savunma yapan taraf ne yapmak ZORUNDADIR?',
+    quizOptions: ['Şahını güvenli bir kareye kaçmak', 'Araya taş koymak', 'Saldıran taşlardan birini almak'],
+    quizCorrectIndex: 0,
+    quizExplanation: 'Aynı anda iki taş şah çekiyorsa ikisini birden alamaz veya bloke edemezsin; tek çare şahı kaçmaktır.',
+  },
+  {
+    hookTitle: 'Vezir & Fil Batarya Kuşatması',
+    storyIntro: 'Vezir ve fil aynı çapraza dizildiğinde durdurulamaz bir saldırı bataryası oluşturur! Vezir önde, fil destekçi olursa h7 karesi çöker.',
+    goldenRule: 'Saldırı bataryasında uzaktaki fil öndeki veziri koruyarak şaha sıfır mesafede mat kurar.',
+    prompt: 'Beyaz oynar · d3 karesindeki veziri filin koruduğu h7 karesine sürerek mat et:',
+    expectedFrom: 'd3',
+    expectedTo: 'h7',
+    board: {
+      h8: { type: 'K', color: 'B', symbol: '♚', label: 'Siyah Şah' },
+      f8: { type: 'R', color: 'B', symbol: '♜', label: 'Siyah Kale' },
+      g7: { type: 'P', color: 'B', symbol: '♟', label: 'Siyah Piyon' },
+      d3: { type: 'Q', color: 'W', symbol: '♕', label: 'Beyaz Vezir' },
+      b1: { type: 'B', color: 'W', symbol: '♗', label: 'Beyaz Fil' },
+      g1: { type: 'K', color: 'W', symbol: '♔', label: 'Beyaz Şah' },
+    },
+    pairs: [
+      { id: 'c8-1', left: 'Batarya', right: 'Aynı hatta dizilen Vezir + Fil' },
+      { id: 'c8-2', left: 'h7 Karesi', right: 'Kısa rokun klasik hedef karesi' },
+      { id: 'c8-3', left: 'Vxh7#', right: 'Destekli vezir matı' },
+      { id: 'c8-4', left: 'Siyah Savunma', right: 'g6 veya Af6 hamleleri' },
+    ],
+    quizPrompt: 'Vezir + Fil bataryasında genellikle hangi taşın önde olması daha etkilidir?',
+    quizOptions: ['Vezir önde (daha yüksek temas baskısı), fil arkada destekçi', 'Fil önde, şah arkada', 'İkisi de 1. yatayda'],
+    quizCorrectIndex: 0,
+    quizExplanation: 'Vezir önde, fil arkada olduğunda şah veziri alamaz.',
+  },
+  {
+    hookTitle: 'Piyon Terfisi ile Taç Giyme Matı',
+    storyIntro: 'Tahtanın öbür ucuna ulaşan küçük bir piyon aniden en güçlü taş olan Vezire dönüşür ve oyunu anında bitirir!',
+    goldenRule: '8. yataya ulaşan piyon terfi eder; aynı hamlede şah-mat yapabilir (e8=V#).',
+    prompt: 'Beyaz oynar · e7 karesindeki piyonu e8 karesine sürerek Vezire terfi et ve mat yap:',
+    expectedFrom: 'e7',
+    expectedTo: 'e8',
+    board: {
+      h8: { type: 'K', color: 'B', symbol: '♚', label: 'Siyah Şah' },
+      g7: { type: 'P', color: 'B', symbol: '♟', label: 'Siyah Piyon' },
+      h7: { type: 'P', color: 'B', symbol: '♟', label: 'Siyah Piyon' },
+      e7: { type: 'P', color: 'W', symbol: '♙', label: 'Beyaz Piyon' },
+      g6: { type: 'K', color: 'W', symbol: '♔', label: 'Beyaz Şah' },
+    },
+    pairs: [
+      { id: 'c9-1', left: 'Terfi (Promotion)', right: 'Piyonun 8. yatayda Vezir/Kale/Fil/At olması' },
+      { id: 'c9-2', left: 'Geçer Piyon', right: 'Önünde rakip piyon kalmayan piyon' },
+      { id: 'c9-3', left: 'Kare Kuralı', right: 'Şahın piyonu yakalayıp yakalayamayacağı testi' },
+      { id: 'c9-4', left: 'e8=V#', right: 'Vezir terfisi ile mat' },
+    ],
+    quizPrompt: 'Piyon 8. yataya ulaştığında hangi taşa DÖNÜŞEMEZ?',
+    quizOptions: ['Şah (veya piyon olarak kalamaz)', 'Vezir', 'At'],
+    quizCorrectIndex: 0,
+    quizExplanation: 'Piyon Vezir, Kale, Fil veya At olabilir; Şah olamaz.',
+  },
+  {
+    hookTitle: 'Çift Kale Merdiven Oyunsonu',
+    storyIntro: 'Oyunsonunda iki kale birlikte çalışarak rakip şahı adım adım tahtanın kenarına iter ve merdiven gibi mat eder.',
+    goldenRule: 'Bir kale 7. yatayı keserken diğer kale 8. yataya çıkarak merdiven matını tamamlar.',
+    prompt: 'Beyaz oynar · c1 karesindeki kaleyi c8 karesine çıkararak Merdiven Matı yap:',
+    expectedFrom: 'c1',
+    expectedTo: 'c8',
+    board: {
+      a8: { type: 'K', color: 'B', symbol: '♚', label: 'Siyah Şah' },
+      b7: { type: 'R', color: 'W', symbol: '♖', label: 'Beyaz Kale' },
+      c1: { type: 'R', color: 'W', symbol: '♖', label: 'Beyaz Kale' },
+      a6: { type: 'K', color: 'W', symbol: '♔', label: 'Beyaz Şah' },
+    },
+    pairs: [
+      { id: 'c10-1', left: 'Merdiven Matı', right: 'İki kale veya Vezir + Kale ile adım adım mat' },
+      { id: 'c10-2', left: '7. Yatay Hakimiyeti', right: 'Şahı son sıraya hapsetmek' },
+      { id: 'c10-3', left: 'Opozisyon', right: 'Oyunsonunda iki şahın karşı karşıya kalması' },
+      { id: 'c10-4', left: 'Pat Riski', right: 'Şah çekmeden hamle bırakmamaya dikkat!' },
+    ],
+    quizPrompt: 'Kale oyunsonunda en önemli prensip nedir?',
+    quizOptions: ['Kaleleri açık hatlarda ve geçer piyonun arkasında aktif tutmak', 'Kaleleri köşede pasif bekletmek', 'Piyonları hiç sürmemek'],
+    quizCorrectIndex: 0,
+    quizExplanation: 'Tarrasch kuralı: Kaleler daima geçer piyonların arkasında aktif konumlandırılır.',
+  },
+  {
+    hookTitle: 'Klasik Açılışlar: Légal Matı',
+    storyIntro: 'İtalyan açılışında merkezdeki at e5 karesine yerleştiğinde, c4 fili f7’ye inerek nefes kesen klasik bir açılış matı yapar!',
+    goldenRule: 'Merkezi kontrol eden hafif taşlar (Fil + At) birleştiğinde şah henüz rok atmadan yakalanır.',
+    prompt: 'Beyaz oynar · c4 karesindeki fili atın koruduğu f7 karesine oyna:',
+    expectedFrom: 'c4',
+    expectedTo: 'f7',
+    board: {
+      e8: { type: 'K', color: 'B', symbol: '♚', label: 'Siyah Şah' },
+      d8: { type: 'Q', color: 'B', symbol: '♛', label: 'Siyah Vezir' },
+      f8: { type: 'B', color: 'B', symbol: '♝', label: 'Siyah Fil' },
+      e7: { type: 'B', color: 'B', symbol: '♝', label: 'Siyah Fil' },
+      d6: { type: 'P', color: 'B', symbol: '♟', label: 'Siyah Piyon' },
+      c4: { type: 'B', color: 'W', symbol: '♗', label: 'Beyaz Fil' },
+      e5: { type: 'N', color: 'W', symbol: '♘', label: 'Beyaz At' },
+      c3: { type: 'N', color: 'W', symbol: '♘', label: 'Beyaz At' },
+      e1: { type: 'K', color: 'W', symbol: '♔', label: 'Beyaz Şah' },
+    },
+    pairs: [
+      { id: 'c11-1', left: 'İtalyan Açılışı', right: '1.e4 e5 2.Af3 Ac6 3.Fc4' },
+      { id: 'c11-2', left: 'Légal Tuzağı', right: 'Vezir fedası sonrası Fil + At matı' },
+      { id: 'c11-3', left: 'Merkez Kontrolü', right: 'e4-d4 piyonları + gelişmiş atlar' },
+      { id: 'c11-4', left: 'Erken Rok', right: 'Şahı ilk 10 hamlede güvene almak' },
+    ],
+    quizPrompt: 'Légal matında e5’teki beyaz at hem f7’yi korur hem hangi kritik kaçış karesini keser?',
+    quizOptions: ['d7 karesini', 'a1 karesini', 'h1 karesini'],
+    quizCorrectIndex: 0,
+    quizExplanation: 'e5 karesindeki at d7’yi kontrol ederek siyah şahın tek kaçış yolunu tıkar.',
+  },
+  {
+    hookTitle: 'Büyükusta Finali: Anastasia Matı',
+    storyIntro: 'İşte büyükustaların en sevdiği sanat eseri! e7 karesindeki at şahın g8 ve g6 kaçışlarını tutarken, kale h-hattına inip bitirici darbeyi vurur.',
+    goldenRule: 'At şahın yanındaki iki kareyi (g8 ve g6) kapatır, kale ise kenar dikeyde (h-hattı) mat eder.',
+    prompt: 'Beyaz oynar · d5 karesindeki kaleyi h5 karesine getirerek Anastasia Matı yap:',
+    expectedFrom: 'd5',
+    expectedTo: 'h5',
+    board: {
+      h7: { type: 'K', color: 'B', symbol: '♚', label: 'Siyah Şah' },
+      g7: { type: 'P', color: 'B', symbol: '♟', label: 'Siyah Piyon' },
+      e7: { type: 'N', color: 'W', symbol: '♘', label: 'Beyaz At' },
+      d5: { type: 'R', color: 'W', symbol: '♖', label: 'Beyaz Kale' },
+      g1: { type: 'K', color: 'W', symbol: '♔', label: 'Beyaz Şah' },
+    },
+    pairs: [
+      { id: 'c12-1', left: 'Anastasia Matı', right: 'At + Kale kenar dikey iş birliği' },
+      { id: 'c12-2', left: 'Ae7', right: 'g8 ve g6 kaçış karelerini tutar' },
+      { id: 'c12-3', left: 'Kh5#', right: 'h-hattından bitirici şah-mat' },
+      { id: 'c12-4', left: 'Taş Uyumu', right: 'Farklı taşların sinerjisi' },
+    ],
+    quizPrompt: 'Anastasia matında kale ve at hangi eşsiz uyumu sergiler?',
+    quizOptions: ['At iki kaçış karesini kilitler, kale açık dikeyde mat eder', 'İki at aynı anda şah çeker', 'Vezir piyonu korur'],
+    quizCorrectIndex: 0,
+    quizExplanation: 'Atın kısa menzilli kontrolü ile kalenin uzun menzilli dikey gücü mükemmel birleşir.',
   },
 ];
 
@@ -682,6 +794,11 @@ export function buildLessonForUnit(
 ): WebAppLesson {
   if (trackId === 'mathematics') {
     const mathItem = MATH_UNIT_DATA[unitIndex % MATH_UNIT_DATA.length];
+    const quiz = rotateQuizOptions(
+      mathItem.quizOptions,
+      mathItem.quizCorrectIndex,
+      unitIndex + 1
+    );
     return {
       id: `math-${unitIndex}`,
       trackId,
@@ -700,14 +817,19 @@ export function buildLessonForUnit(
       mathCorrectAnswer: mathItem.answer,
       mathSteps: mathItem.steps,
       quizPrompt: mathItem.quizPrompt,
-      quizOptions: mathItem.quizOptions,
-      quizCorrectIndex: mathItem.quizCorrectIndex,
+      quizOptions: quiz.options,
+      quizCorrectIndex: quiz.correctIndex,
       quizExplanation: mathItem.quizExplanation,
     };
   }
 
   if (trackId === 'chess') {
     const puzzle = CHESS_UNIT_PUZZLES[unitIndex % CHESS_UNIT_PUZZLES.length];
+    const quiz = rotateQuizOptions(
+      puzzle.quizOptions,
+      puzzle.quizCorrectIndex,
+      unitIndex + 2
+    );
     return {
       id: `chess-${unitIndex}`,
       trackId,
@@ -726,22 +848,48 @@ export function buildLessonForUnit(
       chessExpectedTo: puzzle.expectedTo,
       chessPrompt: puzzle.prompt,
       quizPrompt: puzzle.quizPrompt,
-      quizOptions: puzzle.quizOptions,
-      quizCorrectIndex: puzzle.quizCorrectIndex,
+      quizOptions: quiz.options,
+      quizCorrectIndex: quiz.correctIndex,
       quizExplanation: puzzle.quizExplanation,
     };
   }
 
-  // Language track (12 built-in languages)
+  // Language track (12 built-in languages × 12 distinct themed units)
   const langCfg =
     SMART_BOARD_LANGUAGES.find((l) => l.id === trackId) ?? SMART_BOARD_LANGUAGES[0];
-  const extraBanks = LANGUAGE_EXTRA_WORDS_BY_LANG[langCfg.id] ?? [];
-  const chosenPairs: LessonPair[] =
-    unitIndex % 2 === 0 || extraBanks.length === 0
-      ? langCfg.matchPairs.slice(0, 4)
-      : extraBanks[unitIndex % extraBanks.length];
+  const unitBank = LANGUAGE_UNITS_EXPANSION[langCfg.id];
+  const unitSeed = unitBank?.[unitIndex % unitBank.length];
 
-  const useWheelQuiz = unitIndex % 2 === 1;
+  if (unitSeed) {
+    const quiz = rotateQuizOptions(
+      unitSeed.quizOptions,
+      unitSeed.quizCorrectIndex,
+      unitIndex + langCfg.id.length
+    );
+    return {
+      id: `${langCfg.id}-${unitIndex}`,
+      trackId: langCfg.id,
+      trackTitle: langCfg.name,
+      unitIndex,
+      unitTitle,
+      kind: 'language',
+      xpReward: 25 + (unitIndex >= 6 ? 5 : 0),
+      hookTitle: `${unitSeed.hookTitle} · ${unitTitle.split(':')[0]}`,
+      storyIntro: unitSeed.storyIntro,
+      visualAnchor: `${langCfg.nativeName} · ${unitTitle}`,
+      goldenRule: unitSeed.goldenRule,
+      speakText: unitSeed.speakText,
+      speechLang: langCfg.speechLang,
+      matchPairs: unitSeed.pairs,
+      wordOrderPrompt: unitSeed.wordOrderPrompt,
+      wordOrderTokens: unitSeed.wordOrderWords,
+      wordOrderTarget: unitSeed.wordOrderWords.join(' '),
+      quizPrompt: unitSeed.quizPrompt,
+      quizOptions: quiz.options,
+      quizCorrectIndex: quiz.correctIndex,
+      quizExplanation: unitSeed.quizExplanation,
+    };
+  }
 
   return {
     id: `${langCfg.id}-${unitIndex}`,
@@ -757,13 +905,13 @@ export function buildLessonForUnit(
     goldenRule: langCfg.goldenRule,
     speakText: langCfg.speakText,
     speechLang: langCfg.speechLang,
-    matchPairs: chosenPairs,
+    matchPairs: langCfg.matchPairs.slice(0, 4),
     wordOrderPrompt: langCfg.wordOrderPrompt,
     wordOrderTokens: langCfg.wordOrderWords,
     wordOrderTarget: langCfg.wordOrderWords.join(' '),
-    quizPrompt: useWheelQuiz ? langCfg.wheelQuestion : langCfg.prompt,
-    quizOptions: useWheelQuiz ? langCfg.wheelOptions : langCfg.options,
-    quizCorrectIndex: useWheelQuiz ? langCfg.wheelCorrectIndex : langCfg.correctIndex,
+    quizPrompt: langCfg.prompt,
+    quizOptions: langCfg.options,
+    quizCorrectIndex: langCfg.correctIndex,
     quizExplanation: `"${langCfg.speakText}" ve kelime kalıpları bu ünitedeki günlük iletişimin temelini oluşturur.`,
   };
 }
@@ -777,8 +925,20 @@ export function buildCydDualLesson(
   const l2 = SMART_BOARD_LANGUAGES.find((l) => l.id === lang2Id) ?? SMART_BOARD_LANGUAGES[1];
   const unitTitle = LANGUAGE_UNIT_LIST[unitIndex % LANGUAGE_UNIT_LIST.length];
 
-  const l1Pairs = (LANGUAGE_EXTRA_WORDS_BY_LANG[l1.id]?.[0] ?? l1.matchPairs).slice(0, 2);
-  const l2Pairs = (LANGUAGE_EXTRA_WORDS_BY_LANG[l2.id]?.[0] ?? l2.matchPairs).slice(0, 2);
+  const seed1 = LANGUAGE_UNITS_EXPANSION[l1.id]?.[unitIndex % 12];
+  const seed2 = LANGUAGE_UNITS_EXPANSION[l2.id]?.[unitIndex % 12];
+
+  const l1Pairs = (seed1?.pairs ?? l1.matchPairs).slice(0, 2);
+  const l2Pairs = (seed2?.pairs ?? l2.matchPairs).slice(0, 2);
+
+  // Alternate sentence-building focus between Language 1 and Language 2 per unit
+  const focusSecond = unitIndex % 2 === 1;
+  const sentenceLang = focusSecond ? l2 : l1;
+  const sentenceSeed = focusSecond ? seed2 : seed1;
+  const quizSeed = focusSecond ? seed1 : seed2;
+  const rawQuizOpts = quizSeed?.quizOptions ?? l2.wheelOptions;
+  const rawQuizIdx = quizSeed?.quizCorrectIndex ?? l2.wheelCorrectIndex;
+  const quiz = rotateQuizOptions(rawQuizOpts, rawQuizIdx, unitIndex + 3);
 
   return {
     id: `cyd-${l1.id}-${l2.id}-${unitIndex}`,
@@ -788,31 +948,31 @@ export function buildCydDualLesson(
     unitTitle,
     kind: 'language',
     xpReward: 40,
-    hookTitle: `Çift Dil Köprüsü: ${l1.name} & ${l2.name}`,
-    storyIntro: `Bugün ${l1.name} ("${l1.speakText}") ve ${l2.name} ("${l2.speakText}") dillerini yan yana karşılaştırarak kalıcı hafıza bağlantısı kuruyorsun.`,
-    visualAnchor: `${l1.nativeName} ↔ ${l2.nativeName} · Çift dilli karşılaştırmalı pratik`,
-    goldenRule: `${l1.name}: ${l1.goldenRule} — ${l2.name}: ${l2.goldenRule}`,
-    speakText: `${l1.speakText} / ${l2.speakText}`,
-    speechLang: l1.speechLang,
+    hookTitle: `Çift Dil Köprüsü · ${unitTitle.split(':')[0]}`,
+    storyIntro: `${unitTitle} temasında ${l1.name} ("${seed1?.speakText ?? l1.speakText}") ile ${l2.name} ("${seed2?.speakText ?? l2.speakText}") yapılarını karşılaştırarak kalıcı çift dilli bağlantı kuruyorsun.`,
+    visualAnchor: `${l1.nativeName} ↔ ${l2.nativeName} · Ünite ${unitIndex + 1} Çift Dil Pratiği`,
+    goldenRule: `${l1.name}: ${seed1?.goldenRule ?? l1.goldenRule} — ${l2.name}: ${seed2?.goldenRule ?? l2.goldenRule}`,
+    speakText: `${seed1?.speakText ?? l1.speakText} / ${seed2?.speakText ?? l2.speakText}`,
+    speechLang: sentenceLang.speechLang,
     matchPairs: [
       ...l1Pairs.map((p, idx) => ({
-        id: `cyd-1-${idx}`,
+        id: `cyd-1-${unitIndex}-${idx}`,
         left: `${l1.code}: ${p.left}`,
         right: p.right,
       })),
       ...l2Pairs.map((p, idx) => ({
-        id: `cyd-2-${idx}`,
+        id: `cyd-2-${unitIndex}-${idx}`,
         left: `${l2.code}: ${p.left}`,
         right: p.right,
       })),
     ],
-    wordOrderPrompt: `${l2.name} cümlesini doğru sırayla oluştur:`,
-    wordOrderTokens: l2.wordOrderWords,
-    wordOrderTarget: l2.wordOrderWords.join(' '),
-    quizPrompt: `ÇYD Karşılaştırma (${l1.name} + ${l2.name}): ${l2.wheelQuestion}`,
-    quizOptions: l2.wheelOptions,
-    quizCorrectIndex: l2.wheelCorrectIndex,
-    quizExplanation: `Harika! Hem ${l1.name} hem ${l2.name} kalıplarını aynı derste başarıyla pekiştirdin (+40 XP).`,
+    wordOrderPrompt: `${sentenceLang.name} (${unitTitle.split(':')[1]?.trim() ?? 'Tema'}): ${sentenceSeed?.wordOrderPrompt ?? sentenceLang.wordOrderPrompt}`,
+    wordOrderTokens: sentenceSeed?.wordOrderWords ?? sentenceLang.wordOrderWords,
+    wordOrderTarget: (sentenceSeed?.wordOrderWords ?? sentenceLang.wordOrderWords).join(' '),
+    quizPrompt: `ÇYD (${focusSecond ? l1.name : l2.name}): ${quizSeed?.quizPrompt ?? l2.wheelQuestion}`,
+    quizOptions: quiz.options,
+    quizCorrectIndex: quiz.correctIndex,
+    quizExplanation: `Harika! ${unitTitle} ünitesinde hem ${l1.name} hem ${l2.name} kalıplarını başarıyla pekiştirdin (+40 XP).`,
   };
 }
 

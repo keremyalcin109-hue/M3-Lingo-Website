@@ -23,6 +23,7 @@ import {
 } from '../data/smartBoardGrades';
 import { SmartBoardThemeConfig } from '../data/textbookThemes';
 import { SmartBoardExtraGames } from './SmartBoardExtraGames';
+import { LANGUAGE_UNITS_EXPANSION } from '../data/languageUnitsExpansion';
 import {
   ELEMENTARY_MATH_PAIRS,
   GAME_CATALOG,
@@ -31,6 +32,7 @@ import {
   GameKind,
   MATCH_DECKS,
   MEMORY_DECKS,
+  MIXED_TRIVIA_TF,
   MatchDeck,
   MemoryDeck,
   WHEEL_SLICES,
@@ -375,22 +377,26 @@ export function SmartBoardGames({
   };
 
   /* --- Word Order State --- */
-  const activeWordChallenges: WordOrderChallenge[] = [
-    ...(selectedLanguage
-      ? [
-          {
-            id: `sel-${selectedLanguage.id}`,
-            languageLabel: selectedLanguage.name,
-            speechLang: selectedLanguage.speechLang,
-            turkishPrompt: selectedLanguage.wordOrderPrompt,
-            correctWords: selectedLanguage.wordOrderWords,
-          },
-        ]
-      : []),
-    ...WORD_ORDER_CHALLENGES.filter(
-      (w) => !(selectedLanguage && w.languageLabel === selectedLanguage.name)
-    ),
-  ];
+  const activeWordChallenges: WordOrderChallenge[] = useMemo(() => {
+    const langUnits = selectedLanguage
+      ? LANGUAGE_UNITS_EXPANSION[selectedLanguage.id] ?? []
+      : [];
+    const expandedForSelected: WordOrderChallenge[] = selectedLanguage
+      ? langUnits.map((u, idx) => ({
+          id: `sel-${selectedLanguage.id}-u${idx}`,
+          languageLabel: `${selectedLanguage.name} · Ünite ${idx + 1}`,
+          speechLang: selectedLanguage.speechLang,
+          turkishPrompt: u.wordOrderPrompt,
+          correctWords: u.wordOrderWords,
+        }))
+      : [];
+    return [
+      ...expandedForSelected,
+      ...WORD_ORDER_CHALLENGES.filter(
+        (w) => !(selectedLanguage && w.languageLabel === selectedLanguage.name)
+      ),
+    ];
+  }, [selectedLanguage]);
 
   const [wordIdx, setWordIdx] = useState(0);
   const [bankWords, setBankWords] = useState<{ id: number; text: string }[]>([]);
@@ -516,22 +522,53 @@ export function SmartBoardGames({
 
   const landedSlice = landedSliceIdx !== null ? adaptedWheelSlices[landedSliceIdx] : null;
 
-  /* --- Shared Theme & Language Word Pool --- */
-  const wordPool = useMemo(
-    () => [
+  /* --- Shared Theme & Language Word Pool (Expanded across all 12 units) --- */
+  const wordPool = useMemo(() => {
+    const raw: { target: string; turkish: string }[] = [
       ...selectedTheme.matchPairs.map((p) => ({
         target: p.left,
         turkish: p.right,
       })),
-      ...(selectedLanguage
-        ? selectedLanguage.matchPairs.map((p) => ({
+    ];
+
+    if (selectedLanguage) {
+      selectedLanguage.matchPairs.forEach((p) => {
+        raw.push({
+          target: p.left.replace(/\s*\(.*?\)/g, '').trim(),
+          turkish: p.right,
+        });
+      });
+      const expanded = LANGUAGE_UNITS_EXPANSION[selectedLanguage.id] ?? [];
+      expanded.forEach((u) => {
+        u.pairs.forEach((p) => {
+          raw.push({
             target: p.left.replace(/\s*\(.*?\)/g, '').trim(),
             turkish: p.right,
-          }))
-        : []),
-    ],
-    [selectedTheme.matchPairs, selectedLanguage]
-  );
+          });
+        });
+      });
+    } else if (isCydMode) {
+      ['english', 'spanish', 'german', 'french'].forEach((langKey) => {
+        const expanded = LANGUAGE_UNITS_EXPANSION[langKey] ?? [];
+        expanded.slice(0, 4).forEach((u) => {
+          u.pairs.slice(0, 2).forEach((p) => {
+            raw.push({
+              target: p.left.replace(/\s*\(.*?\)/g, '').trim(),
+              turkish: p.right,
+            });
+          });
+        });
+      });
+    }
+
+    const seen = new Set<string>();
+    return raw.filter((item) => {
+      const key = item.target.toLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [selectedTheme.matchPairs, selectedLanguage, isCydMode]);
 
   /* --- Game 8: Kelime Tahmini (Hangman) --- */
   const guessableWords = wordPool.filter((w) =>
@@ -542,7 +579,7 @@ export function SmartBoardGames({
       ? guessableWords
       : [{ target: 'SCHOOL', turkish: 'Okul' }];
 
-  const [hangmanIdx, setHangmanIdx] = useState(0);
+  const [hangmanIdx, setHangmanIdx] = useState(3);
   const [guessedLetters, setGuessedLetters] = useState<string[]>([]);
   const currentHangman =
     effectiveGuessWords[hangmanIdx % effectiveGuessWords.length];
@@ -559,7 +596,7 @@ export function SmartBoardGames({
   const hangmanLost = hangmanMistakes >= 6;
 
   useEffect(() => {
-    setHangmanIdx(0);
+    setHangmanIdx(3);
     setGuessedLetters([]);
   }, [selectedTheme.id, selectedLanguageId]);
 
@@ -578,16 +615,21 @@ export function SmartBoardGames({
     }
   };
 
-  /* --- Game 15: Doğru mu Yanlış mı? --- */
+  /* --- Game 15: Doğru mu Yanlış mı? (Mixes Vocab + Math/Chess/Language Trivia) --- */
   const [tfIdx, setTfIdx] = useState(0);
   const [tfFeedback, setTfFeedback] = useState<'idle' | 'right' | 'wrong'>('idle');
   const [tfStreak, setTfStreak] = useState(0);
 
-  const tfItem = wordPool[tfIdx % wordPool.length];
-  const tfIsTrue = tfIdx % 2 === 0;
-  const tfWrongCandidate = wordPool[(tfIdx + 2) % wordPool.length];
-  const tfShownTurkish = tfIsTrue ? tfItem.turkish : tfWrongCandidate.turkish;
-  const tfActualTrue = tfShownTurkish === tfItem.turkish;
+  const tfUseTrivia = tfIdx % 2 === 1;
+  const tfTriviaItem = MIXED_TRIVIA_TF[Math.floor(tfIdx / 2) % MIXED_TRIVIA_TF.length];
+  const tfWordOffset = (tfIdx + 7) % wordPool.length;
+  const tfItem = wordPool[tfWordOffset];
+  const tfWordIsTrue = tfIdx % 4 === 0;
+  const tfWrongCandidate = wordPool[(tfWordOffset + 3) % wordPool.length];
+  const tfShownTurkish = tfWordIsTrue ? tfItem.turkish : tfWrongCandidate.turkish;
+  const tfActualTrue = tfUseTrivia
+    ? tfTriviaItem.isTrue
+    : tfShownTurkish === tfItem.turkish;
 
   useEffect(() => {
     setTfIdx(0);
@@ -612,7 +654,7 @@ export function SmartBoardGames({
   const [blitzActive, setBlitzActive] = useState(false);
   const [blitzSeconds, setBlitzSeconds] = useState(30);
   const [blitzScore, setBlitzScore] = useState(0);
-  const [blitzQIdx, setBlitzQIdx] = useState(0);
+  const [blitzQIdx, setBlitzQIdx] = useState(11);
 
   useEffect(() => {
     if (!blitzActive) return;
@@ -645,7 +687,7 @@ export function SmartBoardGames({
     playTapSfx(soundEnabled);
     setBlitzSeconds(30);
     setBlitzScore(0);
-    setBlitzQIdx(0);
+    setBlitzQIdx((prev) => (prev + 5) % wordPool.length);
     setBlitzActive(true);
   };
 
@@ -661,7 +703,7 @@ export function SmartBoardGames({
   };
 
   /* --- Game 20: Anlat Bakalım (Tabu) --- */
-  const [tabooIdx, setTabooIdx] = useState(0);
+  const [tabooIdx, setTabooIdx] = useState(17);
   const [tabooHidden, setTabooHidden] = useState(false);
   const tabooItem = wordPool[tabooIdx % wordPool.length];
 
@@ -1457,18 +1499,26 @@ export function SmartBoardGames({
 
               <div className={`rounded-2xl border p-8 sm:p-10 text-center space-y-3 ${cardSurface}`}>
                 <div className="text-xs font-semibold uppercase tracking-wide opacity-70">
-                  Bu eşleştirme doğru mu?
+                  {tfUseTrivia
+                    ? `Genel Bilgi · ${tfTriviaItem.topic}`
+                    : 'Bu kelime eşleştirmesi doğru mu?'}
                 </div>
-                <div className="font-display text-3xl sm:text-5xl font-bold">
-                  “{tfItem.target}” = “{tfShownTurkish}”
+                <div className="font-display text-2xl sm:text-4xl font-bold leading-snug">
+                  {tfUseTrivia
+                    ? tfTriviaItem.statement
+                    : `“${tfItem.target}” = “${tfShownTurkish}”`}
                 </div>
                 {tfFeedback !== 'idle' && (
                   <div className="pt-2 font-display text-lg font-bold">
                     {tfFeedback === 'right' ? (
-                      <span className="text-[#00875A]">Doğru! (+15 XP)</span>
+                      <span className="text-[#00875A]">
+                        Doğru! (+15 XP){tfUseTrivia ? ` — ${tfTriviaItem.explanation}` : ''}
+                      </span>
                     ) : (
                       <span className="text-[#E64827]">
-                        Yanlış! Doğrusu: “{tfItem.target}” = “{tfItem.turkish}”
+                        {tfUseTrivia
+                          ? `Yanlış! ${tfTriviaItem.explanation}`
+                          : `Yanlış! Doğrusu: “${tfItem.target}” = “${tfItem.turkish}”`}
                       </span>
                     )}
                   </div>

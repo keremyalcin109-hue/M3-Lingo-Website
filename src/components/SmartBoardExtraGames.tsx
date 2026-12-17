@@ -11,8 +11,10 @@ import {
 } from 'lucide-react';
 import { SmartBoardThemeConfig } from '../data/textbookThemes';
 import {
+  CHAIN_EXTENDED_WORDS,
+  CHARADES_ACTION_BANK,
   GameKind,
-  OUTSIDER_BANK,
+  OUTSIDER_CATEGORY_ROUNDS,
   WordPoolItem,
   shuffleArray,
   speakBoardText,
@@ -46,26 +48,7 @@ const FALLBACK_SINGLE_WORDS: WordPoolItem[] = [
   { target: 'SCHOOL', turkish: 'Okul' },
 ];
 
-const CHAIN_DICTIONARY = [
-  { word: 'SCHOOL', tr: 'Okul' },
-  { word: 'LIBRARY', tr: 'Kütüphane' },
-  { word: 'YELLOW', tr: 'Sarı' },
-  { word: 'WINDOW', tr: 'Pencere' },
-  { word: 'WATER', tr: 'Su' },
-  { word: 'RIVER', tr: 'Nehir' },
-  { word: 'ROBOT', tr: 'Robot' },
-  { word: 'TEACHER', tr: 'Öğretmen' },
-  { word: 'RAIN', tr: 'Yağmur' },
-  { word: 'NOTEBOOK', tr: 'Defter' },
-  { word: 'KITCHEN', tr: 'Mutfak' },
-  { word: 'NATURE', tr: 'Doğa' },
-  { word: 'ENERGY', tr: 'Enerji' },
-  { word: 'GARDEN', tr: 'Bahçe' },
-  { word: 'ORANGE', tr: 'Portakal' },
-  { word: 'APPLE', tr: 'Elma' },
-  { word: 'EAGLE', tr: 'Kartal' },
-  { word: 'DESK', tr: 'Sıra' },
-];
+const CHAIN_DICTIONARY = CHAIN_EXTENDED_WORDS;
 
 function extractSingleWordItems(pool: WordPoolItem[]): WordPoolItem[] {
   const cleaned = pool
@@ -137,37 +120,36 @@ export function SmartBoardExtraGames({
   /* ---------------- 3. FARKLI OLANI BUL (ODD ONE OUT) ---------------- */
   const [oddRound, setOddRound] = useState(0);
   const [oddPicked, setOddPicked] = useState<string | null>(null);
+  const oddRoundCfg = OUTSIDER_CATEGORY_ROUNDS[oddRound % OUTSIDER_CATEGORY_ROUNDS.length];
   const oddData = useMemo(() => {
-    const themeThree = safePool.slice(0, 3);
-    const outsider = OUTSIDER_BANK[oddRound % OUTSIDER_BANK.length];
     const cards = shuffleArray([
-      ...themeThree.map((t, idx) => ({
-        id: `in-${idx}`,
-        word: t.target,
-        tr: t.turkish,
+      ...oddRoundCfg.items.map((t, idx) => ({
+        id: `in-${oddRound}-${idx}`,
+        word: t.word,
+        tr: t.tr,
         isOutsider: false,
       })),
       {
         id: `out-${oddRound}`,
-        word: outsider.word,
-        tr: outsider.tr,
+        word: oddRoundCfg.outsider.word,
+        tr: oddRoundCfg.outsider.tr,
         isOutsider: true,
       },
     ]);
     return cards;
-  }, [oddRound, safePool]);
+  }, [oddRound, oddRoundCfg]);
 
   /* ---------------- 4. 3 İPUCU 1 KELİME (CLUE MATCH) ---------------- */
-  const [clueIdx, setClueIdx] = useState(0);
+  const [clueIdx, setClueIdx] = useState(2);
   const [clueStep, setClueStep] = useState<1 | 2 | 3>(1);
   const [clueSolved, setClueSolved] = useState<'idle' | 'right' | 'wrong'>('idle');
   const clueItem = safePool[clueIdx % safePool.length];
   const clueOptions = useMemo(() => {
     const pool = [
       clueItem.target,
-      safePool[(clueIdx + 1) % safePool.length].target,
-      safePool[(clueIdx + 2) % safePool.length].target,
       safePool[(clueIdx + 3) % safePool.length].target,
+      safePool[(clueIdx + 7) % safePool.length].target,
+      safePool[(clueIdx + 11) % safePool.length].target,
     ];
     return shuffleArray(Array.from(new Set(pool)));
   }, [clueIdx, clueItem.target, safePool]);
@@ -175,10 +157,10 @@ export function SmartBoardExtraGames({
   /* ---------------- 5. 5 SN FLAŞ HAFIZA ---------------- */
   const [flashPhase, setFlashPhase] = useState<'memorize' | 'quiz'>('memorize');
   const [flashCountdown, setFlashCountdown] = useState(5);
-  const [flashRound, setFlashRound] = useState(0);
+  const [flashRound, setFlashRound] = useState(6);
   const [flashAnswerStatus, setFlashAnswerStatus] = useState<'idle' | 'right' | 'wrong'>('idle');
   const flashItems = useMemo(() => {
-    return Array.from({ length: 4 }, (_, i) => safePool[(flashRound + i) % safePool.length]);
+    return Array.from({ length: 4 }, (_, i) => safePool[(flashRound * 2 + i * 3) % safePool.length]);
   }, [flashRound, safePool]);
   const flashQuestion = flashItems[flashRound % flashItems.length];
 
@@ -193,6 +175,7 @@ export function SmartBoardExtraGames({
   }, [gameKind, flashPhase, flashCountdown]);
 
   /* ---------------- 6. KELİME ZİNCİRİ ---------------- */
+  const [chainStartSeed, setChainStartSeed] = useState(0);
   const [chainWords, setChainWords] = useState<{ word: string; tr: string }[]>([
     CHAIN_DICTIONARY[0],
   ]);
@@ -213,7 +196,7 @@ export function SmartBoardExtraGames({
   }, [chainWords, neededStartChar]);
 
   /* ---------------- 9. HARF ÇORBASI (ANAGRAM) ---------------- */
-  const [anaIdx, setAnaIdx] = useState(0);
+  const [anaIdx, setAnaIdx] = useState(1);
   const [anaPicked, setAnaPicked] = useState<{ id: number; ch: string }[]>([]);
   const [anaBank, setAnaBank] = useState<{ id: number; ch: string }[]>([]);
   const [anaStatus, setAnaStatus] = useState<'idle' | 'right' | 'wrong'>('idle');
@@ -227,7 +210,7 @@ export function SmartBoardExtraGames({
   }, [anaIdx, currentAna.target]);
 
   /* ---------------- 10. EKSİK HARF AVI ---------------- */
-  const [missIdx, setMissIdx] = useState(0);
+  const [missIdx, setMissIdx] = useState(5);
   const [missStatus, setMissStatus] = useState<'idle' | 'right' | 'wrong'>('idle');
   const currentMiss = singleWords[missIdx % singleWords.length];
   const missPos = Math.min(currentMiss.target.length - 2, 1 + (missIdx % 2));
@@ -243,13 +226,15 @@ export function SmartBoardExtraGames({
   }, [missingChar, missIdx]);
 
   /* ---------------- 11. KARE BULMACA (WORD SEARCH) ---------------- */
-  const [wsRound, setWsRound] = useState(0);
+  const [wsRound, setWsRound] = useState(2);
   const [wsFound, setWsFound] = useState<string[]>([]);
   const [wsSelectedStart, setWsSelectedStart] = useState<{ r: number; c: number } | null>(null);
   const wsData = useMemo(() => {
     const size = 7;
     const grid: string[][] = Array.from({ length: size }, () => Array(size).fill(''));
-    const chosen = singleWords.slice(0, 4).map((w) => w.target.slice(0, 7));
+    const chosen = Array.from({ length: 4 }, (_, i) =>
+      singleWords[(wsRound * 3 + i) % singleWords.length].target.slice(0, 7)
+    );
     const placed: { word: string; cells: string[] }[] = [];
 
     chosen.forEach((word, idx) => {
@@ -274,7 +259,7 @@ export function SmartBoardExtraGames({
   }, [singleWords, wsRound]);
 
   /* ---------------- 12. YAZIM DÜELLOSU (SPELLING BEE) ---------------- */
-  const [spellIdx, setSpellIdx] = useState(0);
+  const [spellIdx, setSpellIdx] = useState(4);
   const [spellPicked, setSpellPicked] = useState<string | null>(null);
   const spellItem = singleWords[spellIdx % singleWords.length];
   const spellChoices = useMemo(() => {
@@ -283,7 +268,7 @@ export function SmartBoardExtraGames({
   }, [spellItem.target, spellIdx]);
 
   /* ---------------- 13. BOŞLUK DOLDUR ---------------- */
-  const [blankIdx, setBlankIdx] = useState(0);
+  const [blankIdx, setBlankIdx] = useState(8);
   const [blankPicked, setBlankPicked] = useState<string | null>(null);
   const blankItem = safePool[blankIdx % safePool.length];
   const blankChoices = useMemo(() => {
@@ -291,16 +276,16 @@ export function SmartBoardExtraGames({
       Array.from(
         new Set([
           blankItem.target,
-          safePool[(blankIdx + 1) % safePool.length].target,
-          safePool[(blankIdx + 2) % safePool.length].target,
           safePool[(blankIdx + 3) % safePool.length].target,
+          safePool[(blankIdx + 6) % safePool.length].target,
+          safePool[(blankIdx + 9) % safePool.length].target,
         ])
       )
     );
   }, [blankIdx, blankItem.target, safePool]);
 
   /* ---------------- 17. DİNLE VE BUL ---------------- */
-  const [listenIdx, setListenIdx] = useState(0);
+  const [listenIdx, setListenIdx] = useState(11);
   const [listenPicked, setListenPicked] = useState<string | null>(null);
   const listenItem = safePool[listenIdx % safePool.length];
   const listenChoices = useMemo(() => {
@@ -308,16 +293,16 @@ export function SmartBoardExtraGames({
       Array.from(
         new Set([
           listenItem.target,
-          safePool[(listenIdx + 1) % safePool.length].target,
           safePool[(listenIdx + 2) % safePool.length].target,
-          safePool[(listenIdx + 3) % safePool.length].target,
+          safePool[(listenIdx + 5) % safePool.length].target,
+          safePool[(listenIdx + 8) % safePool.length].target,
         ])
       )
     );
   }, [listenIdx, listenItem.target, safePool]);
 
   /* ---------------- 18. TAKIM ZİLİ DÜELLOSU ---------------- */
-  const [duelIdx, setDuelIdx] = useState(0);
+  const [duelIdx, setDuelIdx] = useState(14);
   const [buzzedTeam, setBuzzedTeam] = useState<'A' | 'B' | null>(null);
   const [duelResult, setDuelResult] = useState<'idle' | 'right' | 'wrong'>('idle');
   const duelItem = safePool[duelIdx % safePool.length];
@@ -326,9 +311,9 @@ export function SmartBoardExtraGames({
       Array.from(
         new Set([
           duelItem.turkish,
-          safePool[(duelIdx + 1) % safePool.length].turkish,
-          safePool[(duelIdx + 2) % safePool.length].turkish,
-          safePool[(duelIdx + 3) % safePool.length].turkish,
+          safePool[(duelIdx + 4) % safePool.length].turkish,
+          safePool[(duelIdx + 7) % safePool.length].turkish,
+          safePool[(duelIdx + 10) % safePool.length].turkish,
         ])
       )
     );
@@ -337,7 +322,7 @@ export function SmartBoardExtraGames({
   /* ---------------- 19. SICAK PATATES ---------------- */
   const [potatoRunning, setPotatoRunning] = useState(false);
   const [potatoSec, setPotatoSec] = useState(10);
-  const [potatoIdx, setPotatoIdx] = useState(0);
+  const [potatoIdx, setPotatoIdx] = useState(17);
   const [potatoPasses, setPotatoPasses] = useState(0);
   const potatoItem = safePool[potatoIdx % safePool.length];
   const potatoChoices = useMemo(() => {
@@ -345,8 +330,8 @@ export function SmartBoardExtraGames({
       Array.from(
         new Set([
           potatoItem.turkish,
-          safePool[(potatoIdx + 1) % safePool.length].turkish,
-          safePool[(potatoIdx + 2) % safePool.length].turkish,
+          safePool[(potatoIdx + 3) % safePool.length].turkish,
+          safePool[(potatoIdx + 6) % safePool.length].turkish,
         ])
       )
     );
@@ -371,12 +356,13 @@ export function SmartBoardExtraGames({
   const [ladder5050, setLadder5050] = useState(false);
   const [ladderStatus, setLadderStatus] = useState<'playing' | 'won' | 'lost'>('playing');
   const ladderRewards = [10, 20, 30, 50];
-  const ladderItem = safePool[ladderStep % safePool.length];
+  const ladderItem = safePool[(ladderStep * 5 + 4) % safePool.length];
   const ladderChoices = useMemo(() => {
+    const base = ladderStep * 5 + 4;
     const correct = ladderItem.turkish;
-    const wrong1 = safePool[(ladderStep + 1) % safePool.length].turkish;
-    const wrong2 = safePool[(ladderStep + 2) % safePool.length].turkish;
-    const wrong3 = safePool[(ladderStep + 3) % safePool.length].turkish;
+    const wrong1 = safePool[(base + 3) % safePool.length].turkish;
+    const wrong2 = safePool[(base + 7) % safePool.length].turkish;
+    const wrong3 = safePool[(base + 11) % safePool.length].turkish;
     if (ladder5050) {
       return shuffleArray(Array.from(new Set([correct, wrong1])));
     }
@@ -388,18 +374,19 @@ export function SmartBoardExtraGames({
   const [xoxActiveCell, setXoxActiveCell] = useState<number | null>(null);
   const [xoxWinner, setXoxWinner] = useState<'A' | 'B' | null>(null);
   const xoxPrompts = useMemo(
-    () => Array.from({ length: 9 }, (_, i) => safePool[i % safePool.length]),
+    () => Array.from({ length: 9 }, (_, i) => safePool[(i * 3 + 19) % safePool.length]),
     [safePool]
   );
   const xoxOptions = useMemo(() => {
     if (xoxActiveCell === null) return [];
     const target = xoxPrompts[xoxActiveCell];
+    const base = xoxActiveCell * 3 + 19;
     return shuffleArray(
       Array.from(
         new Set([
           target.turkish,
-          safePool[(xoxActiveCell + 1) % safePool.length].turkish,
-          safePool[(xoxActiveCell + 2) % safePool.length].turkish,
+          safePool[(base + 2) % safePool.length].turkish,
+          safePool[(base + 5) % safePool.length].turkish,
         ])
       )
     );
@@ -427,29 +414,30 @@ export function SmartBoardExtraGames({
   const [activeBoxIdx, setActiveBoxIdx] = useState<number | null>(null);
   const boxRewards = [15, 30, 20, 50, 10, 25, 40, 20, 35];
   const boxQuestion =
-    activeBoxIdx !== null ? safePool[activeBoxIdx % safePool.length] : null;
+    activeBoxIdx !== null ? safePool[(activeBoxIdx * 4 + 23) % safePool.length] : null;
   const boxOptions = useMemo(() => {
     if (activeBoxIdx === null || !boxQuestion) return [];
+    const base = activeBoxIdx * 4 + 23;
     return shuffleArray(
       Array.from(
         new Set([
           boxQuestion.turkish,
-          safePool[(activeBoxIdx + 1) % safePool.length].turkish,
-          safePool[(activeBoxIdx + 2) % safePool.length].turkish,
+          safePool[(base + 2) % safePool.length].turkish,
+          safePool[(base + 5) % safePool.length].turkish,
         ])
       )
     );
   }, [activeBoxIdx, boxQuestion, safePool]);
 
   /* ---------------- 24. BALON PATLATMA ---------------- */
-  const [balloonRound, setBalloonRound] = useState(0);
+  const [balloonRound, setBalloonRound] = useState(27);
   const [poppedIds, setPoppedIds] = useState<string[]>([]);
   const balloonTarget = safePool[balloonRound % safePool.length];
   const balloonCards = useMemo(() => {
     const colors = ['#00875A', '#3F4DE8', '#E64827', '#0D9488', '#D97706', '#6C47FF'];
     return shuffleArray(
       Array.from({ length: 6 }, (_, i) => {
-        const item = safePool[(balloonRound + i) % safePool.length];
+        const item = safePool[(balloonRound + i * 2) % safePool.length];
         return {
           id: `b-${balloonRound}-${i}`,
           word: item.target,
@@ -465,7 +453,7 @@ export function SmartBoardExtraGames({
   const [charadeHidden, setCharadeHidden] = useState(false);
   const [charadeSec, setCharadeSec] = useState(30);
   const [charadeRunning, setCharadeRunning] = useState(false);
-  const charadeItem = safePool[charadeIdx % safePool.length];
+  const charadeItem = CHARADES_ACTION_BANK[charadeIdx % CHARADES_ACTION_BANK.length];
 
   useEffect(() => {
     if (gameKind !== 'charades' || !charadeRunning) return;
@@ -484,10 +472,10 @@ export function SmartBoardExtraGames({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="text-xs font-semibold text-[#00875A]">
-              {selectedTheme.shortLabel}: {selectedTheme.title} · Farklı Olanı Bul
+              Kategori: {oddRoundCfg.categoryLabel} · Farklı Olanı Bul
             </div>
             <div className="font-display text-2xl font-bold mt-1">
-              Bu temaya ait OLMAYAN kelime hangisi?
+              “{oddRoundCfg.categoryLabel}” grubuna ait OLMAYAN kelime hangisi?
             </div>
           </div>
           <button
@@ -687,12 +675,14 @@ export function SmartBoardExtraGames({
           <button
             type="button"
             onClick={() => {
-              setChainWords([CHAIN_DICTIONARY[0]]);
+              const nextSeed = (chainStartSeed + 3) % CHAIN_DICTIONARY.length;
+              setChainStartSeed(nextSeed);
+              setChainWords([CHAIN_DICTIONARY[nextSeed]]);
               setChainFeedback(null);
             }}
             className="px-4 py-2 text-sm font-semibold rounded-xl border border-current/25 cursor-pointer"
           >
-            Zinciri Sıfırla
+            Yeni Zincir Başlat
           </button>
         </div>
 
@@ -1649,14 +1639,15 @@ export function SmartBoardExtraGames({
         </div>
         {charadeHidden ? (
           <div className="font-display text-2xl font-bold opacity-60 py-4">
-            Kelime gizli — yalnızca canlandıran öğrenci bakarken açın
+            Eylem gizli — yalnızca canlandıran öğrenci bakarken açın
           </div>
         ) : (
           <>
             <div className="font-display text-4xl sm:text-5xl font-bold text-[#00875A]">
               {charadeItem.target}
             </div>
-            <div className="text-lg opacity-80">({charadeItem.turkish})</div>
+            <div className="text-lg font-semibold opacity-85">({charadeItem.turkish})</div>
+            <div className="text-xs opacity-70 pt-1">Canlandırma İpucu: {charadeItem.hint}</div>
           </>
         )}
       </div>

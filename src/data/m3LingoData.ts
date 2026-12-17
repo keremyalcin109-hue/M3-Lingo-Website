@@ -290,6 +290,38 @@ export const CHESS_PUZZLES: ChessPuzzleSample[] = [
       g1: { type: 'K', color: 'W', symbol: '♔', label: 'Beyaz Şah' },
     },
   },
+  {
+    id: 'chess-knightfork',
+    title: 'Ünite 5: Altın At Çatalı',
+    subtitle: 'Beyaz oynar · Aynı anda şah ve kaleye saldıran kareyi bul',
+    hint: 'c5 karesindeki at d7 karesine zıplarsa hem e8 şahını hem f8 kalesini tehdit eder!',
+    explanation: 'Ad7+ hamlesi mükemmel bir çataldır; siyah şah kaçmak zorunda kalınca beyaz f8 kalesini kazanır.',
+    expectedFrom: 'c5',
+    expectedTo: 'd7',
+    board: {
+      e8: { type: 'K', color: 'B', symbol: '♚', label: 'Siyah Şah' },
+      f8: { type: 'R', color: 'B', symbol: '♜', label: 'Siyah Kale' },
+      c5: { type: 'N', color: 'W', symbol: '♘', label: 'Beyaz At' },
+      g1: { type: 'K', color: 'W', symbol: '♔', label: 'Beyaz Şah' },
+    },
+  },
+  {
+    id: 'chess-smothered',
+    title: 'Ünite 7: Boğmaca Matı',
+    subtitle: 'Beyaz oynar · Rakip taşların sıkıştırdığı şaha atla mat yap',
+    hint: 'h8 köşesindeki siyah şahı g8 kalesi ve g7/h7 piyonları hapsediyor. Atı f7 karesine sıçrat!',
+    explanation: 'Af7# klasik Boğmaca Matıdır; at tüm taşların üzerinden atlayarak sıkışmış şaha mat verir.',
+    expectedFrom: 'g5',
+    expectedTo: 'f7',
+    board: {
+      h8: { type: 'K', color: 'B', symbol: '♚', label: 'Siyah Şah' },
+      g8: { type: 'R', color: 'B', symbol: '♜', label: 'Siyah Kale' },
+      g7: { type: 'P', color: 'B', symbol: '♟', label: 'Siyah Piyon' },
+      h7: { type: 'P', color: 'B', symbol: '♟', label: 'Siyah Piyon' },
+      g5: { type: 'N', color: 'W', symbol: '♘', label: 'Beyaz At' },
+      g1: { type: 'K', color: 'W', symbol: '♔', label: 'Beyaz Şah' },
+    },
+  },
 ];
 
 export const LANGUAGE_UNIT_LIST: string[] = [

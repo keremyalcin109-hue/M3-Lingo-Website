@@ -543,6 +543,177 @@ export const OUTSIDER_BANK: { word: string; tr: string }[] = [
   { word: 'Fossil', tr: 'Fosil' },
 ];
 
+export interface OutsiderCategoryRound {
+  categoryLabel: string;
+  items: { word: string; tr: string }[];
+  outsider: { word: string; tr: string };
+}
+
+export const OUTSIDER_CATEGORY_ROUNDS: OutsiderCategoryRound[] = [
+  {
+    categoryLabel: 'Hayvanlar',
+    items: [
+      { word: 'Elephant', tr: 'Fil' },
+      { word: 'Dolphin', tr: 'Yunus' },
+      { word: 'Butterfly', tr: 'Kelebek' },
+    ],
+    outsider: { word: 'Keyboard', tr: 'Klavye' },
+  },
+  {
+    categoryLabel: 'Yiyecek & İçecek',
+    items: [
+      { word: 'Breakfast', tr: 'Kahvaltı' },
+      { word: 'Strawberry', tr: 'Çilek' },
+      { word: 'Cheese', tr: 'Peynir' },
+    ],
+    outsider: { word: 'Station', tr: 'İstasyon' },
+  },
+  {
+    categoryLabel: 'Sınıf & Okul',
+    items: [
+      { word: 'Notebook', tr: 'Defter' },
+      { word: 'Library', tr: 'Kütüphane' },
+      { word: 'Pencil', tr: 'Kalem' },
+    ],
+    outsider: { word: 'Volcano', tr: 'Yanardağ' },
+  },
+  {
+    categoryLabel: 'Doğa & Gökyüzü',
+    items: [
+      { word: 'Mountain', tr: 'Dağ' },
+      { word: 'Rainbow', tr: 'Gökkuşağı' },
+      { word: 'River', tr: 'Nehir' },
+    ],
+    outsider: { word: 'Receipt', tr: 'Fiş / Fatura' },
+  },
+  {
+    categoryLabel: 'Ulaşım & Seyahat',
+    items: [
+      { word: 'Airport', tr: 'Havalimanı' },
+      { word: 'Subway', tr: 'Metro' },
+      { word: 'Bridge', tr: 'Köprü' },
+    ],
+    outsider: { word: 'Dessert', tr: 'Tatlı' },
+  },
+  {
+    categoryLabel: 'Spor & Müzik',
+    items: [
+      { word: 'Champion', tr: 'Şampiyon' },
+      { word: 'Melody', tr: 'Melodi' },
+      { word: 'Chess', tr: 'Satranç' },
+    ],
+    outsider: { word: 'Umbrella', tr: 'Şemsiye' },
+  },
+];
+
+export interface CharadePromptItem {
+  target: string;
+  turkish: string;
+  hint: string;
+}
+
+export const CHARADES_ACTION_BANK: CharadePromptItem[] = [
+  { target: 'Playing Chess', turkish: 'Satranç Oynamak', hint: 'Taş sürüp düşünme hareketi yap!' },
+  { target: 'Swimming', turkish: 'Yüzmek', hint: 'Kulaç atarak suyun içinde ilerle!' },
+  { target: 'Taking a Photo', turkish: 'Fotoğraf Çekmek', hint: 'Kamerayı tutup deklanşöre bas!' },
+  { target: 'Riding a Bike', turkish: 'Bisiklet Sürmek', hint: 'Gidonu tut ve pedal çevir!' },
+  { target: 'Cooking Soup', turkish: 'Çorba Pişirmek', hint: 'Tencereyi karıştır ve tadına bak!' },
+  { target: 'Climbing a Mountain', turkish: 'Dağa Tırmanmak', hint: 'İp tutunup yukarı doğru adım at!' },
+  { target: 'Playing Piano', turkish: 'Piyano Çalmak', hint: 'Tuşlara ritmik şekilde dokun!' },
+  { target: 'Reading a Book', turkish: 'Kitap Okumak', hint: 'Sayfaları çevirip dikkatle oku!' },
+  { target: 'Astronaut Walking', turkish: 'Uzay Yürüyüşü', hint: 'Yerçekimsiz ortamda ağır çekimde yürü!' },
+  { target: 'Painting a Picture', turkish: 'Resim Yapmak', hint: 'Fırçayı tuvale sür!' },
+];
+
+export interface MixedTriviaStatement {
+  statement: string;
+  isTrue: boolean;
+  topic: string;
+  explanation: string;
+}
+
+export const MIXED_TRIVIA_TF: MixedTriviaStatement[] = [
+  {
+    statement: 'İspanyolcada kelime başındaki "H" harfi sesli okunur (Hola → Ho-la).',
+    isTrue: false,
+    topic: 'İspanyolca',
+    explanation: 'İspanyolcada baştaki H sessizdir ("O-la" okunur).',
+  },
+  {
+    statement: 'Satrançta At taşların üzerinden atlayabilen tek taştır.',
+    isTrue: true,
+    topic: 'Satranç',
+    explanation: 'At L şeklinde hareket ederek diğer taşların üzerinden atlayabilir.',
+  },
+  {
+    statement: '5 + 3 × 4 işleminin sonucu 32 eder.',
+    isTrue: false,
+    topic: 'Matematik',
+    explanation: 'Önce çarpma yapılır: 3 × 4 = 12, sonra 5 + 12 = 17.',
+  },
+  {
+    statement: 'Japonca ve Türkçe cümlelerde yüklem (fiil) genellikle cümlenin en sonunda yer alır.',
+    isTrue: true,
+    topic: 'Dil Yapısı',
+    explanation: 'Her iki dil de Özne–Nesne–Yüklem (SOV) sırasını kullanır.',
+  },
+  {
+    statement: 'Dik kenarları 6 ve 8 birim olan dik üçgenin hipotenüsü 10 birimdir.',
+    isTrue: true,
+    topic: 'Geometri',
+    explanation: '6² + 8² = 36 + 64 = 100 → √100 = 10.',
+  },
+  {
+    statement: 'Satrançta piyon 8. yataya ulaştığında Şah taşına terfi edebilir.',
+    isTrue: false,
+    topic: 'Satranç',
+    explanation: 'Piyon Vezir, Kale, Fil veya At olabilir ama Şah olamaz.',
+  },
+  {
+    statement: 'Almancada tüm isimlerin (Masa, Kitap, Okul vb.) ilk harfi büyük yazılır.',
+    isTrue: true,
+    topic: 'Almanca',
+    explanation: 'Almanca yazım kuralına göre her isim büyük harfle başlar.',
+  },
+  {
+    statement: 'Sıfır hariç herhangi bir sayının 0. kuvveti 0 eder.',
+    isTrue: false,
+    topic: 'Matematik',
+    explanation: 'Sıfır hariç her sayının 0. kuvveti 1’e eşittir (5⁰ = 1).',
+  },
+];
+
+export const CHAIN_EXTENDED_WORDS: { word: string; tr: string }[] = [
+  { word: 'SCHOOL', tr: 'Okul' },
+  { word: 'LIBRARY', tr: 'Kütüphane' },
+  { word: 'YELLOW', tr: 'Sarı' },
+  { word: 'WINDOW', tr: 'Pencere' },
+  { word: 'WATER', tr: 'Su' },
+  { word: 'RIVER', tr: 'Nehir' },
+  { word: 'ROBOT', tr: 'Robot' },
+  { word: 'TEACHER', tr: 'Öğretmen' },
+  { word: 'RAIN', tr: 'Yağmur' },
+  { word: 'NOTEBOOK', tr: 'Defter' },
+  { word: 'KITCHEN', tr: 'Mutfak' },
+  { word: 'NATURE', tr: 'Doğa' },
+  { word: 'ENERGY', tr: 'Enerji' },
+  { word: 'GARDEN', tr: 'Bahçe' },
+  { word: 'ORANGE', tr: 'Portakal' },
+  { word: 'APPLE', tr: 'Elma' },
+  { word: 'EAGLE', tr: 'Kartal' },
+  { word: 'DESK', tr: 'Sıra' },
+  { word: 'MOUNTAIN', tr: 'Dağ' },
+  { word: 'NORTH', tr: 'Kuzey' },
+  { word: 'HAPPY', tr: 'Mutlu' },
+  { word: 'YESTERDAY', tr: 'Dün' },
+  { word: 'OCEAN', tr: 'Okyanus' },
+  { word: 'NIGHT', tr: 'Gece' },
+  { word: 'TRAIN', tr: 'Tren' },
+  { word: 'STAR', tr: 'Yıldız' },
+  { word: 'ROCKET', tr: 'Roket' },
+  { word: 'TIGER', tr: 'Kaplan' },
+];
+
 export function shuffleArray<T>(items: T[]): T[] {
   const arr = [...items];
   for (let i = arr.length - 1; i > 0; i--) {
